@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72" role="img" aria-labelledby="title">
+  <title id="title">Nepal Eye</title>
+  <path d="M5 37 19 20l10 12L44 8l18 26 8-10 21 21H5z" fill="#142b39" stroke="#55d6c2" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m30 32 14-24 8 12-9 13zm24-9 8 11-6 2z" fill="#edf6f4" opacity=".9"/>
+  <path d="M10 47c10-13 22-19 38-19s28 6 38 19c-10 13-22 19-38 19S20 60 10 47Z" fill="#081219" stroke="#55d6c2" stroke-width="3"/>
+  <circle cx="48" cy="47" r="10" fill="#55d6c2"/><circle cx="48" cy="47" r="4" fill="#081219"/>
+</svg>

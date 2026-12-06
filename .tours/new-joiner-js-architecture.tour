@@ -1,0 +1,82 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Nepal Eye JavaScript Architecture",
+  "description": "A new-joiner path through the browser runtime, layer system, local API, and MCP surface. Read in order; each step builds on the previous one.",
+  "steps": [
+    {
+      "directory": "src",
+      "title": "Source Map",
+      "description": "`src/` is the browser app, `server/` supplies the same-origin API, and `netlify/` mounts that API in production. Inside `src/`, `app/` owns composition and lifecycle, `standalone/` is the page entry, `layers/` holds feeds, and `render/` hides the globe engine. Start here, then follow the boot path instead of reading folders alphabetically."
+    },
+    {
+      "file": "index.html",
+      "line": 55,
+      "title": "The HTML Is a Shell",
+      "description": "`index.html` declares empty `data-gev-view` slots and loads one module script. Every view is mounted into those slots by `mountApplicationViews` before the application starts. Gotcha: editing a Vue view will not show up by editing this HTML; the boot code replaces the slot contents."
+    },
+    {
+      "file": "src/main.js",
+      "line": 9,
+      "title": "Boot Order: Locale, Then App",
+      "description": "`startPageLocale(document)` must resolve before `createStandaloneApplication` runs, so translations and text direction are ready for the first paint. The returned app is started explicitly, and failures are written into the loading screen. This is the only place the standalone host chooses Cesium credentials and QA seams."
+    },
+    {
+      "file": "src/standalone/application.js",
+      "line": 52,
+      "title": "Four Constructors, One App",
+      "description": "This composition root passes `createScene`, `createControls`, `createData`, and `createTools` into `createApplication`. Scene construction also creates the catalog and place search that controls and tools consume. The module-level `constructed` guard means one page owns one app; reload to start over."
+    },
+    {
+      "file": "src/app/application.js",
+      "line": 2,
+      "title": "Start Forward, Clean Up Backward",
+      "description": "`START_ORDER` is scene → controls → data → tools, and `STOP_ORDER` reverses it. Constructors receive earlier components, an abort signal, and `defer(cleanup)`. Gotcha: `defer` is only legal while that phase is being constructed; registering cleanup after an await throws, which is deliberate."
+    },
+    {
+      "file": "src/app/scene.js",
+      "line": 105,
+      "title": "The Renderer Seam",
+      "description": "`createApplicationScene` awaits a renderer plugin, creates it against `#cesiumContainer`, then wraps it in `createSceneHost`. Layers and tools receive the host, never the raw Cesium viewer. The default adapter is loaded lazily by `loadDefaultRenderer`, so stub and conformance hosts do not pay for Cesium."
+    },
+    {
+      "file": "src/render/contract/index.js",
+      "line": 89,
+      "title": "What a Renderer Must Provide",
+      "description": "`PORTS` lists the runtime members the app depends on — renderer, frame, globe, camera, query, and so on. Optional members are gated by the capability flags above. Read this before adding a renderer feature: reaching past the contract couples the app to Cesium and breaks the stub path."
+    },
+    {
+      "file": "src/app/constructCatalog.js",
+      "line": 141,
+      "title": "The Layer Inventory",
+      "description": "This `createLayerCatalog` call constructs the real layer set: flights, vessels, satellites, weather, CCTV, hazards, and more. Each factory returns a module with a stable `id`, and the catalog later checks IDs against serialization metadata. Adding a layer means wiring it here and registering its state, not just creating a folder under `layers/`."
+    },
+    {
+      "file": "src/app/data.js",
+      "line": 15,
+      "title": "LayerLifecycle Owns the Runtime",
+      "description": "The data phase registers every catalog layer with `LayerLifecycle`, then seals registration before restoration. The manager owns toggles, refresh loops, in-flight transitions, and teardown; layers expose `init(viewer, options)` and optional `destroy(viewer)`. This is why a layer should not start its own interval or toggle itself."
+    },
+    {
+      "file": "src/layers/flights/index.js",
+      "line": 25,
+      "title": "A Layer Is a Composition",
+      "description": "Flights builds state, rendering, icons, motion, tracking, enrichment, ingestion, queries, and timeline parts around one shared context. The returned object merges those method sets and is registered by ID. Use this as the template when adding a feed: separate ingestion, presentation, and policy instead of growing one file."
+    },
+    {
+      "file": "server/providers/local.js",
+      "line": 66,
+      "title": "Same-Origin API, Server-Side Keys",
+      "description": "`localProviderPlugins` is the proxy registry behind `/api`: OpenSky, FIRMS, CCTV, radio, weather, transit, and the rest. Vite mounts it in development, and `netlify/server/index.mjs` mounts the same plugins as an API-only function in production. Provider keys and rate limits stay here, so the browser never holds them."
+    },
+    {
+      "file": "server/mcp/server.js",
+      "line": 27,
+      "title": "One Tool Catalog, Three Surfaces",
+      "description": "`createLocalMcpServer` reuses `coreTools` from `src/tools/index.js` and binds them to local services. Voice, the globe panel, and external MCP clients therefore answer from the same query definitions. `show_in_gods_eye_view` and the panel resource are the handoff back into the running UI."
+    },
+    {
+      "title": "Next Moves",
+      "description": "Trace one feature end to end: pick a layer in `src/app/constructCatalog.js`, read its `index.js` and `source.js`, then find its proxy in `server/providers/local.js`. Mirror the nearest `.test.mjs` files and run `npm test` before changing behavior. The tour is the only artifact; no source files were modified."
+    }
+  ]
+}
