@@ -877,7 +877,7 @@ test('every outbound first-run link opens without opener or referrer', () => {
     'utf8',
   );
   const links = view.match(/<a [^>]*target="_blank"[^>]*>/g) || [];
-  assert.ok(links.length >= 7, 'the source and Halfpixel chips are outbound');
+  assert.ok(links.length >= 1, 'the project source chip is outbound');
   for (const link of links) {
     assert.match(link, /rel="noopener noreferrer"/, link);
   }
@@ -1025,12 +1025,14 @@ test('the voice TOOL SCHEMA matches the pinned contract — the mission mapping 
   // guidance for the size and sources-off refusals.
   // Extended spotlight_entities adds mode, layers, vesselCategory, flag,
   // minMagnitude, maxMagnitude, minFrpMw, maxFrpMw, and spatial region scoping.
+  // The Nepal Eye rebrand updates the user-facing descriptions, so the pin
+  // moves with that deliberate copy change.
   assert.equal(
     crypto
       .createHash('sha256')
       .update(JSON.stringify(GEV_REALTIME_TOOLS))
       .digest('hex'),
-    '3b24163bd2963a2143a4e73bba4859680e43c88bc61e49a40765a5fc7fb4b710',
+    'b2caa4ce09d900b4b03dace60d997e761c31243a959dbc814654c9c460765819',
     'the production voice tool contract changed',
   );
   const legacyTools = structuredClone(GEV_REALTIME_TOOLS).filter(
@@ -1167,10 +1169,10 @@ test('the voice TOOL SCHEMA matches the pinned contract — the mission mapping 
   // control_radio says what each action does (which ones make sound).
   // fly_to_location takes the place by name only; the city preset IDs are gone.
   // Mapped installations expose originalName to analyst queries.
-  assert.equal(block.length, 31236, 'serialized tool schema length drifted');
+  assert.equal(block.length, 31239, 'serialized tool schema length drifted');
   assert.equal(
     crypto.createHash('sha256').update(block).digest('hex'),
-    '3db4b551c767d1b8e24fb1ecc00c3b8b99c12ca1ad3717ec0ff2af9250c5d7e7',
+    '0b240460cc4da41bad5c312694ce7ed10550d79a3075968892a24829e2e1c01c',
     'the first-run missions must ride EXISTING tools: no schema edit, no cache bust',
   );
   const instructions = fs.readFileSync(

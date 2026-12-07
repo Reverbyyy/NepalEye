@@ -93,7 +93,7 @@ test('before a manifest was ever read, a page means no field and transient failu
   for (const [index, fetchImpl] of [
     // A static host answering every path with its page.
     async () =>
-      new Response('<!doctype html><title>GEV</title>', {
+      new Response('<!doctype html><title>Nepal Eye</title>', {
         headers: { 'Content-Type': 'text/html' },
       }),
     async () => new Response('{}', { status: 502 }),

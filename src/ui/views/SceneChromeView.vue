@@ -98,7 +98,7 @@ function onToastLeave(kind, event) {
   <div id="title-bar">
     <div class="title-glow"></div>
     <h1 aria-labelledby="title-wordmark"><UiButton class="title-logo brand-logo" data-logo-gaze :aria-label="t('Back to live at the starting view')" :title="t('Back to live at the starting view')" @click="globeActions.act('home')"><img src="/nepal-eye.svg" alt="" /></UiButton> <span id="title-wordmark" translate="no">NEPAL <span class="title-accent">EYE</span></span></h1>
-    <p class="nepal-tagline scene-text-holdout">See Nepal. Understand Nepal. In Real Time.</p>
+    <p class="subtitle nepal-tagline scene-text-holdout" translate="no">See Nepal. Understand Nepal. In Real Time.</p>
     <div v-if="fps" class="frame-rate-readout scene-text-holdout" :hidden="!fps.visible" :title="t('Rendered globe frames per second · toggle with `')">{{ fps.text }}</div>
   </div>
 

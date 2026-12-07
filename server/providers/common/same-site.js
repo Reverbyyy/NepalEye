@@ -10,7 +10,19 @@ import { getContext } from '@netlify/server';
  */
 function netlifyRequestAuthority() {
   try {
-    const url = getContext()?.url;
+    const context = getContext();
+    let url = context?.url;
+    // Netlify Dev forwards requests to an internal loopback server, so its
+    // context URL names that internal port. The local site's URL is the
+    // browser-facing authority in that case. Deployed requests use the
+    // original request URL, which also handles custom domains and previews.
+    if (
+      url instanceof URL &&
+      ['localhost', '127.0.0.1', '::1'].includes(url.hostname) &&
+      context?.site?.url
+    ) {
+      url = new URL(context.site.url);
+    }
     if (!(url instanceof URL) || !['http:', 'https:'].includes(url.protocol))
       return null;
     return { hostHeader: url.host, protocol: url.protocol };

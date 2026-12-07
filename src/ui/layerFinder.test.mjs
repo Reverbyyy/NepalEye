@@ -9,7 +9,7 @@ import { assertSameNode } from '../testSupport/domAssert.mjs';
 import { createPinia } from 'pinia';
 import { getLocale, setLocale } from '../i18n/index.js';
 import { createApp, nextTick } from 'vue';
-import { LayerPanel } from 'gods-eye-view/ui/layers';
+import { LayerPanel } from 'nepal-eye/ui/layers';
 import { createGevActionRunner } from '../voice/gevActions.js';
 import { bindRenderer } from '../render/rendererOf.js';
 import { StyleManager } from './applicationShell.js';

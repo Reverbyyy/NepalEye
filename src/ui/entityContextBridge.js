@@ -127,7 +127,7 @@ const FOLLOWABLE = new Set([
 /**
  * Connects the Context panel's entity card to the globe: a click on anything a
  * layer can identify opens its card, and the card's actions fly to it, follow
- * it or ask GEV about it. Layers keep their own click behaviour; this listens
+ * it or ask Nepal Eye about it. Layers keep their own click behaviour; this listens
  * alongside them.
  * @param {object} options
  * @param {object} options.viewer Cesium viewer.

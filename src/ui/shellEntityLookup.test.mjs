@@ -4,7 +4,7 @@ import '../testSupport/registerDom.mjs';
 import '../testSupport/stubMgrs.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createApplication } from 'gods-eye-view/application';
+import { createApplication } from 'nepal-eye/application';
 import { bindRenderer } from '../render/rendererOf.js';
 import { fakeInput } from '../input/testDoubles.mjs';
 import { fakeCameraPort } from '../testSupport/fakeCameraPort.mjs';
@@ -37,7 +37,7 @@ async function shell(t, options) {
     // The real hand-off: createApplicationControls builds the shell.
     createControls: async ({ scene, defer }) => {
       const { createApplicationControls } =
-        await import('gods-eye-view/application/controls');
+        await import('nepal-eye/application/controls');
       return createApplicationControls({
         scene,
         defer,

@@ -72,7 +72,7 @@
       "file": "server/mcp/server.js",
       "line": 27,
       "title": "One Tool Catalog, Three Surfaces",
-      "description": "`createLocalMcpServer` reuses `coreTools` from `src/tools/index.js` and binds them to local services. Voice, the globe panel, and external MCP clients therefore answer from the same query definitions. `show_in_gods_eye_view` and the panel resource are the handoff back into the running UI."
+      "description": "`createLocalMcpServer` reuses `coreTools` from `src/tools/index.js` and binds them to local services. Voice, the globe panel, and external MCP clients therefore answer from the same query definitions. `show_in_nepal_eye` and the panel resource are the handoff back into the running UI."
     },
     {
       "title": "Next Moves",

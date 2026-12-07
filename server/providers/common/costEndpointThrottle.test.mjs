@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { EventEmitter } from 'node:events';
 import { Readable } from 'node:stream';
 import { readPinokioEnvironment } from '../../../scripts/pinokio-environment.mjs';
-import { openAiRealtimeProxy } from 'gods-eye-view/server/providers/openai';
+import { openAiRealtimeProxy } from 'nepal-eye/server/providers/openai';
 import { geminiLiveProxy } from '../gemini.js';
 import { GEMINI_DEFAULT_PER_MIN } from '../gemini/chat.js';
 import { makeCostRateLimiter, resolvePerMinuteCap } from './rate-limit.js';

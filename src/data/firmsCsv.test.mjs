@@ -10,7 +10,7 @@ import {
   isLikelyCsv,
   parseFirmsCsv,
   trailing24hWindow,
-} from 'gods-eye-view/sources/firms-csv';
+} from 'nepal-eye/sources/firms-csv';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURE = fs.readFileSync(

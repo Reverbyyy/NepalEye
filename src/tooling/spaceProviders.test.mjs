@@ -4,14 +4,14 @@ import { promises as fsp } from 'node:fs';
 import {
   celestrakProxy,
   rocketLaunchesProxy,
-} from 'gods-eye-view/server/providers/space';
+} from 'nepal-eye/server/providers/space';
 import { gunzipSync } from 'node:zlib';
 import {
   celestrakOmmUrl,
   celestrakTleUrl,
   launchLibraryRecentUrl,
-} from 'gods-eye-view/sources/space';
-import { createLaunchSource } from 'gods-eye-view/layers/launches/source';
+} from 'nepal-eye/sources/space';
+import { createLaunchSource } from 'nepal-eye/layers/launches/source';
 
 /** A CelesTrak OMM JSON body, the shape the proxy now fetches. */
 const OMM =

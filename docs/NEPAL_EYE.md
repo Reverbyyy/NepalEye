@@ -2,9 +2,9 @@
 
 **See Nepal. Understand Nepal. In Real Time.**
 
-NEPAL EYE is a Nepal-focused presentation of God's Eye View, retaining its
-Cesium globe, imagery and terrain sources, searchable place catalog, layer
-system, provider server, and existing data displays. The standalone camera
+NEPAL EYE is a Nepal-focused build of the globe, retaining the Cesium scene,
+imagery and terrain sources, searchable place catalog, layer system, provider
+server, and existing data displays. The standalone camera
 opens over central Nepal (28.25° N, 84.1° E, 1,300 km altitude). The Nepal
 boundary is resolved through the existing place-outline service. The included
 Bhote Koshi flood replay remains available as a sourced historical scene.
@@ -13,11 +13,11 @@ Bhote Koshi flood replay remains available as a sourced historical scene.
 
 - **Frontend:** Vite with Vue components and vanilla JavaScript application
   services.
-- **Globe:** Cesium, with the upstream imagery, terrain, and optional 3D tile
+- **Globe:** Cesium, with the existing imagery, terrain, and optional 3D tile
   providers. Provider terms and API keys remain applicable.
 - **Data:** Existing modular source and layer system, backed by Node server
   providers. Earthquakes, weather, satellite imagery, and other global layers
-  retain their upstream refresh and source timestamp behavior.
+  retain their refresh and source timestamp behavior.
 - **Search and geography:** Existing keyless place search, Nepal outline
   resolution, and OSM-backed map data.
 
@@ -38,7 +38,7 @@ deployment uses in-memory rate limits, so use it for low-volume hosting only.
 For a production service with strict uptime or spend guarantees, put the API on
 a stable Node host and use a shared rate limiter.
 
-This build excludes the upstream simulated traffic mode and synthetic moving
+This build excludes the simulated traffic mode and synthetic moving
 vehicle dots. It also refuses generated CCTV placeholder frames and unrelated
 Street View images as camera-feed substitutes; failed camera sources return
 unavailable. Real provider/model products remain identified by their source
@@ -80,7 +80,7 @@ for the Nepal overview.
 
 ## Development
 
-The upstream project requires Node.js 24.14+ or 26.x and npm. From the repo
+The project requires Node.js 24.14+ or 26.x and npm. From the repo
 root:
 
 ```powershell
@@ -89,11 +89,11 @@ npm run doctor
 npm run dev
 ```
 
-Open `http://localhost:4173`. For the existing upstream container deployment,
-see `docker-compose.yml`, `.env.example`, and the upstream README. Do not
-publish a local instance as a public read-only site until its settings and
-management routes have been reviewed and access controlled. No secrets should
-be placed in browser-exposed `VITE_*` variables.
+Open `http://localhost:4173`. For the container deployment, see `compose.yaml`,
+`.env.example`, and the README. Do not publish a local instance as a public
+read-only site until its settings and management routes have been reviewed and
+access controlled. No secrets should be placed in browser-exposed `VITE_*`
+variables.
 
 For Netlify, use the Git or CLI workflow in
 [NETLIFY_DEPLOY.md](NETLIFY_DEPLOY.md). A manual upload of `dist/` alone omits

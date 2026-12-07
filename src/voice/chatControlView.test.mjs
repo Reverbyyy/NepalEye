@@ -118,7 +118,7 @@ function chat(t, { pinia, session = typedSession(), dataManager } = {}) {
   return { ui, session, control, send, reply, texts };
 }
 
-test('Ask GEV keeps a feed title in the selected map reference', async (t) => {
+test('Ask Nepal Eye keeps a feed title in the selected map reference', async (t) => {
   const { ui, session, texts } = chat(t);
   const question = 'Tell me about this map item and what is around it.';
   const reference = {
@@ -168,7 +168,7 @@ test('Ask GEV keeps a feed title in the selected map reference', async (t) => {
   assert.equal(session.sent[2], 'Tell me about Tokyo.');
 });
 
-test('Ask GEV uses the approved precision and omits unconfirmed wildlife positions', async (t) => {
+test('Ask Nepal Eye uses the approved precision and omits unconfirmed wildlife positions', async (t) => {
   const pinia = createPinia();
   const { ui, session, send } = chat(t, { pinia });
   const viewer = { scene: {} };
@@ -269,7 +269,7 @@ test('Ask GEV uses the approved precision and omits unconfirmed wildlife positio
   assert.equal(retried.approximateCellCenter, undefined);
 });
 
-test('Ask GEV echoes a mapped site as its chip names it and sends the model its data name', async (t) => {
+test('Ask Nepal Eye echoes a mapped site as its chip names it and sends the model its data name', async (t) => {
   t.after(() => setLocale('en'));
   setLocale('ru');
   const pinia = createPinia();

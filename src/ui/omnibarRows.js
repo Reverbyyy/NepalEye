@@ -680,7 +680,7 @@ const COMMANDS = Object.freeze([
   cmd('radio', msg('Enable Radio'), 'radio music news listen', 'radio', {
     kind: 'radio',
   }),
-  cmd('voice', msg('Talk to GEV'), 'voice mic microphone talk speak', 'radar', {
+  cmd('voice', msg('Talk to Nepal Eye'), 'voice mic microphone talk speak', 'radar', {
     kind: 'mic',
   }),
 ]);
@@ -869,7 +869,7 @@ const askRow = (text) => ({
   kind: 'ask',
   icon: null,
   query: text,
-  label: t('Ask GEV: “{query}”', { query: text }),
+  label: t('Ask Nepal Eye: “{query}”', { query: text }),
   hint: t('Opens chat'),
 });
 /** `shown`: the place as typed, for the label ("İstanbul", "iPhone store"). */
@@ -1023,7 +1023,7 @@ export function createOmnibar({
     const match = EXCEPT.exec(line.toLowerCase());
     if (!match) return null;
     // Every layer to keep must be one: with a name not read ("flights and
-    // the fog") nothing is switched off, and only GEV is offered.
+    // the fog") nothing is switched off, and only Nepal Eye is offered.
     const kept = match[1]
       .split(/\s*(?:,|\band\b|&)\s*/)
       .filter(Boolean)
@@ -1244,7 +1244,7 @@ export function createOmnibar({
     }
 
     // "show me how to see satellites": a guided walk through the real
-    // controls, doing it directly, and asking GEV.
+    // controls, doing it directly, and asking Nepal Eye.
     const howTo = low.match(HOW_TO);
     if (howTo) {
       const wantOff = Boolean(howTo[1]);
@@ -1380,7 +1380,7 @@ export function createOmnibar({
           .slice(0, 3)
           .map((layer) => layerRow(layer)),
       ];
-    // A pasted sentence is no place and asks for nothing: only GEV is
+    // A pasted sentence is no place and asks for nothing: only Nepal Eye is
     // offered, and Enter runs nothing.
     if (sentence)
       return [
@@ -1537,7 +1537,7 @@ export function createOmnibar({
         key: 'sel:ask',
         kind: 'sel-ask',
         icon: null,
-        label: t('Ask GEV about {name}', { name }),
+        label: t('Ask Nepal Eye about {name}', { name }),
         hint: t('Opens chat'),
       },
       {
@@ -1631,7 +1631,7 @@ export function createOmnibar({
     const target =
       coordinateTarget(line) ??
       (onlyPlace ? coordinateTarget(coordinates) : null);
-    // Coordinates are a spot: nothing about them leaves the app unless GEV
+    // Coordinates are a spot: nothing about them leaves the app unless Nepal Eye
     // is asked.
     if (target)
       return finish([

@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { createInfrastructureLayers } from 'gods-eye-view/infrastructure';
-import { createLocalGeoJsonLayer } from 'gods-eye-view/infrastructure/geojson';
+import { createInfrastructureLayers } from 'nepal-eye/infrastructure';
+import { createLocalGeoJsonLayer } from 'nepal-eye/infrastructure/geojson';
 import { fakeInput } from '../input/testDoubles.mjs';
 import { bindFakeGroundRenderer } from '../testSupport/fakeGroundRenderer.mjs';
 import { parseGeojsonLines } from '../sources/infrastructureData.js';
@@ -58,9 +58,9 @@ test('package exports import without an application, DOM, fetch, or timers', () 
     for (const key of ['window', 'document']) {
       delete globalThis[key];
     }
-    await import('gods-eye-view/infrastructure');
-    await import('gods-eye-view/infrastructure/geojson');
-    await import('gods-eye-view/infrastructure/lod');
+    await import('nepal-eye/infrastructure');
+    await import('nepal-eye/infrastructure/geojson');
+    await import('nepal-eye/infrastructure/lod');
   `,
     ],
     { cwd: new URL('../..', import.meta.url), encoding: 'utf8' },
@@ -251,7 +251,7 @@ test('consumer build includes only infrastructure code and resolves assets under
       assetsInlineLimit: 0,
       rollupOptions: {
         input: fileURLToPath(
-          import.meta.resolve('gods-eye-view/infrastructure'),
+          import.meta.resolve('nepal-eye/infrastructure'),
         ),
         external: ['cesium'],
         preserveEntrySignatures: 'strict',

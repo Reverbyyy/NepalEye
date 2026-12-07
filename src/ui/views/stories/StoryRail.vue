@@ -5,8 +5,8 @@ import { useStoriesStore } from '../../stores/stories.js';
 import UiButton from '../../kit/UiButton.vue';
 
 /**
- * The right rail over the story map (prototype `.ov-rail`): Open in GEV (it
- * opens the scene in GEV's Scenes panel) and Share.
+ * The right rail over the story map (prototype `.ov-rail`): Open in Nepal Eye (it
+ * opens the scene in Nepal Eye's Scenes panel) and Share.
  */
 const store = useStoriesStore();
 // A scene saved on this device only: a link to it opens nothing elsewhere.
@@ -25,16 +25,15 @@ async function share() {
 
 <template>
   <div id="ovRail" class="ov ov-rail">
-    <!-- The scene opens in GEV's Scenes panel. -->
+    <!-- The scene opens in Nepal Eye's Scenes panel. -->
     <UiButton
       id="railGev"
       class="rail-btn rail-gev"
-      :aria-label="t('Open this moment in GEV')"
+      :aria-label="t('Open this moment in Nepal Eye')"
       @click="store.controller.openInGev()"
     >
       <span class="ic"
-        ><svg class="eye" viewBox="0 0 775 520" aria-hidden="true">
-          <use href="#gevLogo" /></svg></span
+        ><img class="eye" src="/nepal-eye.svg" alt="" /></span
       >{{ t('Open') }}
     </UiButton>
     <UiButton

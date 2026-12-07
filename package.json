@@ -1,23 +1,26 @@
 {
-  "name": "gods-eye-view",
+  "name": "nepal-eye",
   "private": true,
   "version": "0.4.0",
-  "description": "A real-time intelligence console for planet Earth — photorealistic 3D globe, live aircraft/ships/satellites/earthquakes/CCTV, and hands-free voice control. Runs in a browser.",
+  "description": "NEPAL EYE - a Nepal-focused live 3D globe with flights, vessels, satellites, earthquakes, weather, cameras, and voice control. Runs in a browser.",
   "type": "module",
   "license": "MIT",
-  "author": "Bilawal Sidhu",
-  "homepage": "https://godseyeview.ai",
+  "author": "Reverbyyy",
+  "homepage": "https://github.com/Reverbyyy/NepalEye",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bilawalsidhu/gods-eye-view.git"
+    "url": "https://github.com/Reverbyyy/NepalEye.git"
   },
   "bugs": {
-    "url": "https://github.com/bilawalsidhu/gods-eye-view/issues"
+    "url": "https://github.com/Reverbyyy/NepalEye/issues"
   },
   "engines": {
     "node": ">=24.14.0 <25 || >=26 <27"
   },
   "keywords": [
+    "nepal",
+    "nepal-eye",
+    "bipad",
     "cesium",
     "3d-globe",
     "geospatial",

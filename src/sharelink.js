@@ -367,7 +367,7 @@ export class ShareLinkManager {
 
   /**
    * Restore a share hash now, even when it is the one the address already
-   * shows: an owner that changed the view under it (Stories, after a GEV
+   * shows: an owner that changed the view under it (Stories, after a Nepal Eye
    * scene, or tab view history) hands the person's view back this way.
    * Navigation must be watched.
    * @param {string} hash Without the leading `#`.

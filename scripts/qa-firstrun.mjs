@@ -726,7 +726,7 @@ async function main() {
       const el = document.querySelector('#first-run-launcher [data-first-run-stories]');
       return el ? { tag: el.tagName, href: el.getAttribute('href'), target: el.getAttribute('target') } : null;
     });
-    record('the GEV Stories card offers an in-app BROWSE STORIES button',
+    record('the Nepal Eye Stories card offers an in-app BROWSE STORIES button',
       button?.tag === 'BUTTON' && button.href === null && button.target === null,
       JSON.stringify(button));
     const pagesBefore = (await browser.pages()).length;

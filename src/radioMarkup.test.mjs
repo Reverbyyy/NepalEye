@@ -313,7 +313,9 @@ test('no unchanged Realtime tool definition drifts silently', () => {
     .digest('hex')
     .slice(0, 16);
   // Analyst additions and ISS wording correction are explicitly excluded above; all other tool definitions retain their pin.
-  assert.equal(digest, '7f38a59a6a0ba4d0', 'an unchanged Realtime tool definition drifted');
+  // The Nepal Eye rebrand renames the product in set_visual_style's description
+  // (the only unchanged tool it touched); every other field keeps its pin.
+  assert.equal(digest, '5b34cf16d1e66e1c', 'an unchanged Realtime tool definition drifted');
 });
 
 test('Radio volume and mission speed share the Sharpen slider visual language', () => {

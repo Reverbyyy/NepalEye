@@ -4304,7 +4304,7 @@ test('a typed command drops the old response’s queued follow-up confirmation',
     response: { id: 'resp_old' },
   });
   controller.queueResponseCreate(
-    'Briefly confirm the completed GEV action once.',
+    'Briefly confirm the completed Nepal Eye action once.',
   );
   assert.ok(
     controller.pendingResponseInstructions,

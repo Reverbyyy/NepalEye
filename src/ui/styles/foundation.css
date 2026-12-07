@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════
-   GOD'S EYE VIEW — Dark Sci-Fi UI
+   NEPAL EYE — Dark Sci-Fi UI
    Apple meets Blade Runner
    ═══════════════════════════════════════════════ */
 
@@ -325,7 +325,7 @@ body.cockpit-mode #cockpit-cloud-effects.active {
    Styled to be unobtrusive but legible against the dark UI. */
 #cesium-credits {
   position: fixed;
-  /* Bottom-LEFT corner, mirrored from the GEV mic pill (right:36/bottom:36) so the two bottom
+  /* Bottom-LEFT corner, mirrored from the Nepal Eye mic pill (right:36/bottom:36) so the two bottom
      corners are symmetric; sits below the coordinate HUD (.hud-bottom-left, bottom:180). Was
      dead-center at the bottom, tucked under the LOCATIONS/STYLE panels. Must stay visible (Google
      /Cesium attribution ToS). */
@@ -735,7 +735,7 @@ body.cockpit-mode #cockpit-cloud-effects.active {
    non-compliant footage. The line keeps only what must be on the map
    (Google's, while its content is shown) and the "Data attribution" link
    that opens every other credit; it stays on screen, already styled small
-   and unobtrusive above. The GEV chrome (panels/HUD) still fades via its own
+   and unobtrusive above. The Nepal Eye chrome (panels/HUD) still fades via its own
    rules; only the required notice is exempt. (Note: Cesium re-applies inline
    styles on the credit elements each frame, so the on-screen credit content
    is owned by Cesium's update loop, not CSS overrides — we deliberately don't

@@ -356,7 +356,7 @@ const LIGHT = new Set([
   'DHC2',
   'DHC3',
 ]);
-// GEV addition (2026-08-15 Hangar fleet): business jets — distinct class so the
+// Nepal Eye addition (2026-08-15 Hangar fleet): business jets — distinct class so the
 // Citation II GLB + a slimmer glyph read apart from airliners.
 const BIZJET = new Set([
   'C500',
@@ -516,7 +516,7 @@ const REGIONAL_JET = new Set([
 ]);
 // Lighter-than-air: balloons and airships.
 const BALLOON = new Set(['BALL', 'SHIP']);
-// GEV addition (2026-08-15 Hangar fleet): large UAVs — ICAO designators seen on
+// Nepal Eye addition (2026-08-15 Hangar fleet): large UAVs — ICAO designators seen on
 // ADS-B/adsb.lol for Predator/Reaper/Global Hawk-class airframes.
 const UAV = new Set([
   'Q1',
@@ -531,7 +531,7 @@ const UAV = new Set([
   'HERN',
   'DRON',
 ]);
-// GEV addition: fast jets, for the military layer's adsb.lol `t` codes.
+// Nepal Eye addition: fast jets, for the military layer's adsb.lol `t` codes.
 const FASTJET = new Set([
   'F16',
   'F15',

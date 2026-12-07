@@ -1641,7 +1641,7 @@ export const useEntityCardStore = defineStore('gev-entity-card', () => {
       );
     return memo.sliced.get(perLayer);
   }
-  /** Ask GEV about the view, with what is in it. */
+  /** Ask Nepal Eye about the view, with what is in it. */
   function askAboutView(summary) {
     const where = view.value;
     if (!where) return;

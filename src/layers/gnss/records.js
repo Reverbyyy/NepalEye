@@ -11,7 +11,7 @@
  * state.
  *
  * Three separately sourced parts make up the method (see `gnssProvenance`):
- * - Per-aircraft classifier, defined by GEV: aircraft-reported NIC < 7
+ * - Per-aircraft classifier, defined by Nepal Eye: aircraft-reported NIC < 7
  *   (except unknown NIC 0 with NACp >= 10) or NACp < 8 (borrowed
  *   from the US 14 CFR 91.227(c) ADS-B Out performance minima, which are not
  *   a published interference classifier) or the readsb/tar1090 `gpsOkBefore`
@@ -19,7 +19,7 @@
  * - Cell aggregation: gpsjam.org's published formula, 2% / 10% bands and
  *   hex grid (H3 resolution 4). Every cell with an aircraft is shown, as on
  *   gpsjam.org; the one-aircraft discount is the only small-sample guard.
- * - Window: a GEV-defined rolling 30 minutes over the views the user visits.
+ * - Window: a Nepal Eye-defined rolling 30 minutes over the views the user visits.
  */
 import {
   CONTEXT_AREA,
@@ -32,9 +32,9 @@ import { cellToBoundary, cellToLatLng, latLngToCell } from 'h3-js';
 const QUALIFYING_TYPES = new Set(['adsb_icao', 'mlat']);
 /** Restrict to decoded DO-260A/B quality fields; readsb does not decode v3 quality as v3. */
 const QUALIFYING_VERSIONS = new Set([1, 2]);
-/** NIC below 7: containment radius of 0.2 NM or more (below the US 91.227 ADS-B Out minimum). GEV threshold. */
+/** NIC below 7: containment radius of 0.2 NM or more (below the US 91.227 ADS-B Out minimum). Nepal Eye threshold. */
 const GNSS_NIC_THRESHOLD = 7;
-/** NACp below 8: position uncertainty of 93 m or more (below the US 91.227 minimum). GEV threshold. */
+/** NACp below 8: position uncertainty of 93 m or more (below the US 91.227 minimum). Nepal Eye threshold. */
 const GNSS_NACP_THRESHOLD = 8;
 /** Positions older than this are not current evidence of the local sky. */
 const MAX_POSITION_AGE_S = 60;
@@ -52,12 +52,12 @@ const GNSS_NOMINAL_STATE = 'nominal';
 /** Secondary, unvalidated reading of an anomaly cell. */
 const GNSS_INTERPRETATION = 'suspected-gnss-interference';
 
-/** The per-aircraft rule; GEV-defined and not validated against known events. */
+/** The per-aircraft rule; Nepal Eye-defined and not validated against known events. */
 export const GNSS_CLASSIFIER = Object.freeze({
   id: 'gev-nic-nacp-v2',
   rule: `gpsOkBefore set || aircraft-reported NACp < ${GNSS_NACP_THRESHOLD} || (aircraft-reported NIC < ${GNSS_NIC_THRESHOLD} && !(NIC === 0 && NACp >= 10))`,
   basis: '14 CFR 91.227(c) ADS-B Out performance minima (US regulation)',
-  definedBy: 'GEV',
+  definedBy: 'Nepal Eye',
   validated: false,
 });
 
@@ -82,7 +82,7 @@ export function gnssProvenance({ windowMs = GNSS_WINDOW_MS } = {}) {
     window: Object.freeze({
       minutes: windowMs / 60_000,
       scope: 'visited-view',
-      definedBy: 'GEV',
+      definedBy: 'Nepal Eye',
     }),
     state: Object.freeze({
       id: GNSS_ANOMALY_STATE,

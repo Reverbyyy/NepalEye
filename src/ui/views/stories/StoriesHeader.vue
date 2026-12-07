@@ -6,7 +6,7 @@ import MarqueeText from '../panels/MarqueeText.vue';
 import UiButton from '../../kit/UiButton.vue';
 
 /**
- * The Stories top bar (prototype `.h-top.s-head`): back, GEV logo and
+ * The Stories top bar (prototype `.h-top.s-head`): back, Nepal Eye logo and
  * wordmark, breadcrumb, the phone title (scrolls when it is too long) and
  * the right-hand buttons.
  */
@@ -72,11 +72,9 @@ onMounted(() => {
           :aria-label="t('Back to the globe')"
           @click="emit('home')"
         >
-          <svg class="eye" viewBox="0 0 775 520" aria-hidden="true">
-            <use href="#gevLogo" />
-          </svg>
+          <img class="eye" src="/nepal-eye.svg" alt="" />
         </UiButton>
-        <span class="h-word" translate="no">GOD'S EYE <b>VIEW</b></span>
+        <span class="h-word" translate="no">NEPAL <b>EYE</b></span>
       </div>
       <nav ref="trail" class="h-tag s-trail" :aria-label="t('Breadcrumb')">
         <template v-if="screen === 'explore'">
@@ -138,7 +136,7 @@ onMounted(() => {
         >
           <path d="M19 12H5M11 6l-6 6 6 6" />
         </svg>
-        <span>{{ t('Back to GEV') }}</span>
+        <span>{{ t('Back to Nepal Eye') }}</span>
       </UiButton>
       <UiButton
         v-else
@@ -155,7 +153,7 @@ onMounted(() => {
         >
           <path d="M19 12H5M11 6l-6 6 6 6" />
         </svg>
-        <span>{{ t('GEV Stories') }}</span>
+        <span>{{ t('Nepal Eye Stories') }}</span>
       </UiButton>
     </div>
   </header>

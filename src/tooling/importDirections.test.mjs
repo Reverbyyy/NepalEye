@@ -23,7 +23,7 @@ function fixture(t, exports = {}) {
   };
   write(
     'package.json',
-    JSON.stringify({ name: '@gods-eye-view/core', exports }),
+    JSON.stringify({ name: '@nepal-eye/core', exports }),
   );
   write('src/data/feedState.js');
   return { root, write };
@@ -200,7 +200,7 @@ test('an allowance for an import that is gone fails until it is removed', (t) =>
 
 test('self package imports cannot evade portable ownership', (t) => {
   const { root, write } = fixture(t, { './view': './src/ui/view.js' });
-  write('src/sources/demo.js', "import '@gods-eye-view/core/view';");
+  write('src/sources/demo.js', "import '@nepal-eye/core/view';");
   write('src/ui/view.js');
   assert.throws(() => checkImportDirections(root), /Source imports rendering/);
 });

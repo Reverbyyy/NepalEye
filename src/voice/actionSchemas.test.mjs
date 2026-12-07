@@ -99,7 +99,9 @@ test('the complete Realtime tool payload pins the manifest-generated layer relea
     // analyst_query.spotlight.
     // Extended spotlight_entities adds mode, layers, vesselCategory, flag,
     // minMagnitude, maxMagnitude, minFrpMw, maxFrpMw, and spatial region scoping.
-    '6fbee116a2e471940a97fd897947fe6d20dba0f9cfea1ad6374e9fc96e4b58d9',
+    // Re-derived for the Nepal Eye rebrand, which renamed the public project
+    // in the tool descriptions.
+    '78b9e997cb7bc59c1b8c315a941c43ca3ab44cf2b55fe8433478b955171b71ac',
   );
 });
 

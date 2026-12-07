@@ -182,11 +182,11 @@ are text characters, not Material symbols, and stay plain spans.
 The entity card's buttons are ghost `UiButton`s: its preview switch
 (Photos, Route, 3D, Cockpit view, Map, and Play or Pause) holds pressed
 toggles with `active`, Follow and Pin are ones with `entity-card__action--on`,
-and the cockpit entry, Fly to and Ask GEV are plain buttons; so are the
+and the cockpit entry, Fly to and Ask Nepal Eye are plain buttons; so are the
 camera preview's bigger-view button and the nearby lists' rows (`SpotConditions`, which the
 context view shows too). Their glyphs are `UiIcon`s with `:size="null"`,
 so entity-card.css and spot-conditions.css still size them.
-Ask GEV's chat bubble stays inline SVG, since no Material symbol the page
+Ask Nepal Eye's chat bubble stays inline SVG, since no Material symbol the page
 loads draws it.
 The command dock holds the voice control, whose buttons are its own.
 The Context panel's buttons (its tabs and a card's actions, the cockpit
@@ -194,11 +194,11 @@ entry among them, beside the header's search and expand) are ghost
 `UiButton`s; the tabs are `role="tab"` controls, chosen through `aria-selected` with their own
 `active` class rather than `pressed`. The view context it shows while
 nothing is picked (a worldwide tile that turns a layer on, an item's row,
-the place and layer chips and Ask GEV) is on the kit too, and the glyphs of
+the place and layer chips and Ask Nepal Eye) is on the kit too, and the glyphs of
 all three are `UiIcon`s with `:size="null"`, so their site rules still size
 them; an item's motion glyph keeps `role="img"` and its name, with the
 kit's `aria-hidden` taken off.
-Ask GEV's chat bubble stays inline SVG.
+Ask Nepal Eye's chat bubble stays inline SVG.
 The Layer Finder's buttons (Search, Filter, the filter menu's Status and
 Category options and the bar's two clear chips) are ghost `UiButton`s.
 Search and the options are pressed toggles; the options' pressed class is
@@ -271,7 +271,7 @@ what the photo viewer presents rather than built in script. Its ‹ and › are
 ghost `UiButton`s, not pressed toggles, whose glyphs are text characters;
 the viewer builds no element, and the street-level layer it belongs to needs
 no Vue.
-The notice the God's Eye View panel page shows when it loses its
+The notice the Nepal Eye panel page shows when it loses its
 3D graphics (`#status`, in `src/app/globePanelRuntime.js`) stays built in
 script: that script is sent to the host as source text and runs in the
 host's panel page before the app loads, so it can import nothing.

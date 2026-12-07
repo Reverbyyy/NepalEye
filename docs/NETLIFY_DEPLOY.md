@@ -32,6 +32,7 @@ budgets.
 
    Open the local URL printed by the CLI. This exercises Netlify's local
    routing and the API server together.
+
 3. For a CLI deploy, authenticate and link the site once, then deploy a
    preview. Promote only after checking it:
 

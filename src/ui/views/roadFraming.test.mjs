@@ -4,8 +4,8 @@ import '../../testSupport/stubMgrs.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { nextTick } from 'vue';
-import { createApplication } from 'gods-eye-view/application';
-import { StyleManager } from 'gods-eye-view/ui/shell';
+import { createApplication } from 'nepal-eye/application';
+import { StyleManager } from 'nepal-eye/ui/shell';
 import { LayerLifecycle } from '../../data/lifecycle.js';
 import { bindRenderer } from '../../render/rendererOf.js';
 import { fakeInput } from '../../input/testDoubles.mjs';
@@ -61,7 +61,7 @@ async function countInspector(t, requestServices, constructControls) {
       if (requestServices) {
         const makeControls =
           constructControls ??
-          (await import('gods-eye-view/application/controls'))
+          (await import('nepal-eye/application/controls'))
             .createApplicationControls;
         return makeControls({
           scene,

@@ -5,11 +5,11 @@ import { gunzipSync } from 'node:zlib';
 import {
   filterTrailing24h,
   parseFirmsCsv,
-} from 'gods-eye-view/sources/firms-csv';
-import { terrainHeightsProxy } from 'gods-eye-view/server/providers/terrain';
-import { tomtomProxy } from 'gods-eye-view/server/providers/traffic';
-import { firmsProxy } from 'gods-eye-view/server/providers/firms';
-import { gbfsProxy } from 'gods-eye-view/server/providers/gbfs';
+} from 'nepal-eye/sources/firms-csv';
+import { terrainHeightsProxy } from 'nepal-eye/server/providers/terrain';
+import { tomtomProxy } from 'nepal-eye/server/providers/traffic';
+import { firmsProxy } from 'nepal-eye/server/providers/firms';
+import { gbfsProxy } from 'nepal-eye/server/providers/gbfs';
 import { localProviderPlugins } from '../../server/providers/local.js';
 import { makeFixtureRoot } from './fixtureRoot.mjs';
 import { turns, until } from '../testSupport/until.mjs';

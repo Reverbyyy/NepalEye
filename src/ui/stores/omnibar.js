@@ -12,7 +12,7 @@ import { presented } from './presented.js';
  * (src/app/controls.js) for the typed line, and `findLookedUp(match,
  * {signal})` finds one of its answers in its layer (src/ui/entityLookup.js).
  * Place search runs through the
- * location controls and Ask GEV through the voice controls, so neither is
+ * location controls and Ask Nepal Eye through the voice controls, so neither is
  * repeated here.
  */
 export const useOmnibarStore = defineStore('gev-omnibar', () => {

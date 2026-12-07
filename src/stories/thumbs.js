@@ -1,7 +1,7 @@
 /**
- * Story card images, drawn from the imagery GEV is already showing: the Esri
+ * Story card images, drawn from the imagery Nepal Eye is already showing: the Esri
  * World Imagery tiles around a story's place, cropped to the card. They are
- * the same tiles, from the same host, that GEV's Esri map draws (and credits
+ * the same tiles, from the same host, that Nepal Eye's Esri map draws (and credits
  * on screen); no other host is asked.
  */
 import { ESRI_TILES } from '../maps/attribution.js';
@@ -11,7 +11,7 @@ const HEIGHT = 180;
 const TILE_SIZE = 256;
 const TILE_TRIES = 3;
 
-/** Esri World Imagery's tiles: Web Mercator, the ones GEV's Esri map draws. */
+/** Esri World Imagery's tiles: Web Mercator, the ones Nepal Eye's Esri map draws. */
 export const ESRI_TILE_URL = ESRI_TILES;
 const ESRI_MAX_LEVEL = 19;
 

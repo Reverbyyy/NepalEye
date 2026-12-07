@@ -256,7 +256,7 @@ if ! grep -q "return createApplicationCatalog(" "$SOURCE_ROOT/src/standalone/cat
   exit 1
 fi
 
-echo "Stopping all existing God's Eye View dev servers..."
+echo "Stopping all existing Nepal Eye dev servers..."
 pkill -f "${ROOT_DIR}/node_modules/.bin/vite" >/dev/null 2>&1 || true
 pkill -f "${ROOT_DIR}/node_modules/vite/bin/vite.js" >/dev/null 2>&1 || true
 
@@ -272,7 +272,7 @@ fi
 echo "Clearing Vite cache..."
 rm -rf node_modules/.vite
 
-echo "Starting fresh God's Eye View dev server..."
+echo "Starting fresh Nepal Eye dev server..."
 case "${HOST}" in
   localhost|127.0.0.1|::1)
     echo "Local-only mode: reachable at http://localhost:${PORT}/ (set HOST=0.0.0.0 for LAN)"

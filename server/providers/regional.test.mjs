@@ -58,7 +58,7 @@ test('new data proxies install the same routes in dev and preview servers', () =
 test('Launch Library sends the optional server-side token header', () => {
   const headers = {
     Accept: 'application/json',
-    'User-Agent': 'gods-eye-view-launch-library-proxy/1.0 (+https://github.com/bilawalsidhu/gods-eye-view)',
+    'User-Agent': 'nepal-eye-launch-library-proxy/1.0 (+https://github.com/Reverbyyy/NepalEye)',
   };
   assert.deepEqual(launchLibraryRequestHeaders(''), headers);
   assert.deepEqual(launchLibraryRequestHeaders(' secret '), {

@@ -1610,7 +1610,7 @@ export function createRecentImageryLayer({
     zoomToFit() {
       const target = _boxError ? _refusalTarget : null;
       // No camera port: a viewer of the caller's own whose renderer did not
-      // bring the camera factory (GEV's own imagery renderer does).
+      // bring the camera factory (Nepal Eye's own imagery renderer does).
       const port = findCamera(_viewer);
       if (!target || !port) return null;
       const canvas = canvasOf(_viewer);

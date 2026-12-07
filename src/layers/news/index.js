@@ -135,7 +135,7 @@ const LOCAL_PREFIX = `${NEWS_PICK_PREFIX}local:`;
 const COUNTRY_PREFIX = `${NEWS_PICK_PREFIX}country:`;
 // A country badge carries a number: large enough to read two digits.
 const COUNTRY_BADGE_PX = 34;
-// Outlines in GEV's own colours, apart from the severity ramp: hotspots in
+// Outlines in Nepal Eye's own colours, apart from the severity ramp: hotspots in
 // the accent, developing places in its lighter tint, disputed areas dotted
 // in the primary text colour, the Local section's area a faint line of it.
 const DEVELOPING_COLOR = '#9defff';
@@ -1534,7 +1534,7 @@ export function createNewsLayer({
     id: NEWS_LAYER_ID,
     name: 'News',
     icon: '◆',
-    source: 'GEV news',
+    source: 'Nepal Eye news',
     updateInterval: 120_000,
 
     init(nextViewer, { panel = null } = {}) {
@@ -1815,7 +1815,7 @@ export function createNewsLayer({
         ...(unavailable
           ? { status: 'unavailable', sourceUnavailable: true }
           : {}),
-        source: 'GEV news',
+        source: 'Nepal Eye news',
       };
     },
     destroy() {

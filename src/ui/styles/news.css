@@ -1,5 +1,5 @@
 /* News's list in Context (#context-list-news): the last 24 hours as a
-   doom-scroll of event cards drawn with GEV's own tokens. Colour is severity
+   doom-scroll of event cards drawn with Nepal Eye's own tokens. Colour is severity
    only (the layer sets --news-color per card); never a side. Only the body
    scrolls (#context-lists in layers.css). */
 .news-readout {

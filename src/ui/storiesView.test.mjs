@@ -219,7 +219,7 @@ test('the story screen previews a drag and seeks once on release', async (t) => 
   assert.deepEqual(seeks.slice(1), [23990, first.wallMs + 1]);
 });
 
-test('closing Stories hands the credit line back to GEV', async (t) => {
+test('closing Stories hands the credit line back to Nepal Eye', async (t) => {
   const root = document.documentElement.style;
   root.setProperty('--gs-credit-bottom', '40px');
   root.setProperty('--gs-credit-left', '12px');

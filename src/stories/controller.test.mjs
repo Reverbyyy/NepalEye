@@ -1,4 +1,4 @@
-// The Stories controller: what it leaves behind in history and on GEV's
+// The Stories controller: what it leaves behind in history and on Nepal Eye's
 // globe when Stories opens and closes.
 import '../testSupport/registerDom.mjs';
 import { registerHooks } from 'node:module';
@@ -275,7 +275,7 @@ test('reopening while a scene tears down keeps the view from before Stories', as
   controller.destroy();
 });
 
-test('after a GEV scene, the person’s view comes back once the scene has torn down', async () => {
+test('after a Nepal Eye scene, the person’s view comes back once the scene has torn down', async () => {
   const { controller, director, camera } = setup();
   controller.open();
   controller.openStory('gev:bhote-koshi-nepal-scene');
@@ -357,7 +357,7 @@ test('Back to Explore after a related story steps past both stories', (t) => {
   controller.destroy();
 });
 
-test('Back to Explore keeps the returned story and finishes a queued Open in GEV', async (t) => {
+test('Back to Explore keeps the returned story and finishes a queued Open in Nepal Eye', async (t) => {
   const { controller, director, store } = setup();
   t.after(() => controller.destroy());
   const steps = recordGo(t);
@@ -427,7 +427,7 @@ test('a second Close after a quick reopen still waits for the scene to tear down
   director.running = true;
   const first = controller.close({ keepCamera: true });
   controller.open(); // reopened while the scene is still stopping
-  const closing = controller.close(); // Explore: no GEV story on screen
+  const closing = controller.close(); // Explore: no Nepal Eye story on screen
   assert.ok(closing, 'this Close waits too');
   assert.equal(camera.views.length, 0, 'nothing restored yet');
   setTimeout(() => (director.running = false), 120);
@@ -436,7 +436,7 @@ test('a second Close after a quick reopen still waits for the scene to tear down
   controller.destroy();
 });
 
-test('Open in GEV hands a GEV scene to the Scenes panel at its current shot', async () => {
+test('Open in Nepal Eye hands a Nepal Eye scene to the Scenes panel at its current shot', async () => {
   const { controller, store, director, camera } = setup();
   controller.open();
   controller.openStory('gev:bhote-koshi-nepal-scene');
@@ -514,7 +514,7 @@ test('a second browser Back during scene teardown supersedes the Stories restore
   controller.destroy();
 });
 
-test('Close after a GEV scene puts the share state back once the step back lands', async (t) => {
+test('Close after a Nepal Eye scene puts the share state back once the step back lands', async (t) => {
   const { controller, director } = setup();
   const steps = recordGo(t);
   const restored = director.styleManager.shareLinkManager.restored;
@@ -530,7 +530,7 @@ test('Close after a GEV scene puts the share state back once the step back lands
   controller.destroy();
 });
 
-test('Open in GEV steps back over Stories without putting the old view back', async (t) => {
+test('Open in Nepal Eye steps back over Stories without putting the old view back', async (t) => {
   const share = new ShareLinkManager(
     {},
     {
@@ -733,7 +733,7 @@ test('a saved scene’s topics become Explore chips, and its captured card image
   controller.destroy();
 });
 
-test('Close after a story puts AUTHORING’s own selection back; Open in GEV keeps the story’s', async () => {
+test('Close after a story puts AUTHORING’s own selection back; Open in Nepal Eye keeps the story’s', async () => {
   const { controller, director } = setup();
   director.selection = () => ({ sceneId: null, shotId: null });
   controller.open();

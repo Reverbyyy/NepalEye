@@ -1,4 +1,4 @@
-# GEV cameras in Blender
+# Nepal Eye cameras in Blender
 
 Export the cameras of one saved Director scene as a camera-only USD stage
 (`.usda`, plain text) and open it with Blender's built-in importer. The export
@@ -23,7 +23,7 @@ overwrite it. No environment files are read.
 Positions and sampled paths must remain within 100 km of that origin. Heights
 are never implicitly converted from mean sea level or above ground level.
 Positions must be complete; legacy documents without saved IDs or positions
-need to be saved again in GEV before export.
+need to be saved again in Nepal Eye before export.
 
 Projection and fps are required because Director documents do not record a
 viewport lens, aspect ratio or video frame rate. `--horizontal-fov-deg` is the
@@ -63,7 +63,7 @@ an explicit move with identical start/end poses.
 The bridge does not reproduce Cesium's implicit live `flyTo` trajectory,
 provider readiness, layer-owned camera motion, lens changes, visual effects,
 media or geometry. Export authored camera moves when repeatable playback
-framing is required. This feature does not depend on GEV video export.
+framing is required. This feature does not depend on Nepal Eye video export.
 
 Frame 1 samples time zero. Frame `n` samples `(n - 1) * denominator / numerator`
 seconds. The final sample precedes the exclusive scene end; frame count is the

@@ -152,7 +152,7 @@ test('a vessel photo is the image of the Wikidata item with its IMO, before the 
     assert.equal(init.credentials, 'omit');
     assert.equal(
       init.headers['Api-User-Agent'],
-      'GodsEyeView (https://github.com/bilawalsidhu/gods-eye-view)',
+      'NepalEye (https://github.com/Reverbyyy/NepalEye)',
     );
     assert.ok(init.signal, 'every request can time out');
   }

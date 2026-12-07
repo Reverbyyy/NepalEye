@@ -251,7 +251,7 @@
   course, instead of its round badge, and grows to that one car's length;
   only its 3D model shows the whole train (samehkhamis, #2037).
 
-- `@gods-eye-view/core/fleet` exports the aircraft, transit, satellite and vessel view
+- `@nepal-eye/core/fleet` exports the aircraft, transit, satellite and vessel view
   sheets the fleet layers draw from, with their refs and registration
   (samehkhamis, #2035).
 
@@ -312,7 +312,7 @@
   one a frame, a poll's forty within a second (samehkhamis, #2025).
 
 - Expand multi-layer AR detection annotations with unified density budgets,
-  fixture half-brackets, and weighted allocation (bilawalsidhu, #2021).
+  fixture half-brackets, and weighted allocation (#2021).
 
 - The satellite view sheet is redrawn: imaging, telecom, Starlink, probe,
   rocket-body and fragment sprites are now drawn from spacecraft models, at
@@ -324,7 +324,7 @@
   probing, pause guards across scenes/Cockpit/stories, dormant share-link
   restoration, and a persisted Data Layers switch; fix stray left-edge wheel,
   tour, and style-reveal writes that reopened the Visual panel on cold start
-  (bilawalsidhu, #2017).
+  (#2017).
 
 - The Keyhole HUD's summary caret blinks from the HUD's timer instead of an
   endless CSS animation, so the page no longer redraws every frame for it; it
@@ -339,7 +339,7 @@
   `Vault`, `Dual Bezel`, and `Classic`) under Visual → Overlay → HUD → Style
   with aligned CSS corner registration marks, real `LIVE` / `REPLAY` / `REC`
   clock states driven by the world clock and recording controls, and a host
-  identity hook (`bilawalsidhu`, #2003).
+  identity hook (#2003).
 
 - A city or town's centre node from the place search (`place=city` or
   `place=town` with no extent) frames as a city, not as a neighbourhood:
@@ -400,13 +400,11 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
 - Keep orbital 3D stations and satellites in front of surface GPU sprites
   (vessels, flights, military, rail, transit) without affecting wheel-zoom
   ground depth picks, and smooth ISS and Tiangong close-up dot-to-model
-  handoffs, centered orbit rings, and per-frame ring rotation (bilawalsidhu,
-  #1992).
+  handoffs, centered orbit rings, and per-frame ring rotation (#1992).
 
 - Draw contact sprites and 3D models above flight, military, vessel, transit,
   rail, launch and satellite trails by routing default-blend line sets at or
-  below `TRAIL_DRAW_ORDER` into Cesium's pre-opaque pass (bilawalsidhu,
-  #1989).
+  below `TRAIL_DRAW_ORDER` into Cesium's pre-opaque pass (#1989).
 
 - Keep a selected flight's history trail out of the ground at its airports.
   The track history sends 0 for a waypoint with no altitude, including the
@@ -534,7 +532,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
   Their shape and line sets (`DrawnSet`) notify `on('drawn')` listeners
   once the latest write is drawn. The `draw.sets.drawn` check covers it.
   **Breaking:**
-  `gods-eye-view/layers/perimeters` no longer exports
+  `nepal-eye/layers/perimeters` no longer exports
   `PERIMETER_AGE_BANDS`; use `PERIMETER_LEGEND` (German, @gekh, #1969).
 
 - A Fire Perimeters source may list the analyst fields its fires carry
@@ -668,9 +666,9 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
 - Imagery layers of kind `vector` in the renderer contract: a MapLibre style's vector map at `styleUrl`, draped as any imagery layer, its labels drawn as text; `overlay` draws its lines and labels alone over other imagery. They need `vectorBase`.
 - A map source whose imagery resolves to null shows the globe with no imagery layer; a source registered beyond `MAP_STACKS` and marked `presented: true` gets a Map Source chip; `publishMapLayer(id, row)` shows a select under Map Source in the Visual panel.
 
-- The vector base painter (`gods-eye-view/render/vectorBase`). The Cesium renderer no longer claims `vectorBase` and refuses a vector base.
+- The vector base painter (`nepal-eye/render/vectorBase`). The Cesium renderer no longer claims `vectorBase` and refuses a vector base.
 
-- The opening (`playOpeningIntro` and its helpers) can be imported from the package as `gods-eye-view/application/opening`, next to `application/chrome`, whose `playOpening` option it fills. The view over the visitor's country that it flies to (`homeCountryView`, `homeCountry`) is `gods-eye-view/application/home-country`.
+- The opening (`playOpeningIntro` and its helpers) can be imported from the package as `nepal-eye/application/opening`, next to `application/chrome`, whose `playOpening` option it fills. The view over the visitor's country that it flies to (`homeCountryView`, `homeCountry`) is `nepal-eye/application/home-country`.
 
 - The search box no longer holds back typed text it guesses is private (an
   email address, a card, phone or account number, a password, key or
@@ -1144,7 +1142,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
 - Replace the first-run launcher with a three-step welcome: an introduction to
   the modes, where to start (Space Missions, Environmental or Explore
   manually), then quick tips and links. The Live Contacts starting choice is
-  gone. GEV Stories opens in the app from the last step, and a light tint (no
+  gone. Nepal Eye Stories opens in the app from the last step, and a light tint (no
   blur) sits over the globe while the card is up (manjunath22466, samehkhamis, #1827).
 
 - Space Missions moves out of the Context panel into its own right-rail panel,
@@ -1195,7 +1193,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
 - The fleet model set and its loader, the aircraft and vessel model
   resolvers, the icon-to-model handover distances, model lighting and part
   posing, and the vessel hull sprites are part of the package's public entry
-  points as `gods-eye-view/fleet`, with declarations, so contacts can be drawn
+  points as `nepal-eye/fleet`, with declarations, so contacts can be drawn
   exactly as the Flights and Vessels layers draw them (Sameh Khamis,
   @samehkhamis, #1820).
 
@@ -1260,7 +1258,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
 
 - The world timeline's speed control names its real-time speed **Real-time** instead of `1×`, beside `1 min/s`, `1 h/s`, `1 d/s` and `1 wk/s` (Sameh Khamis, @samehkhamis, #1805).
 
-- `gods-eye-view/sources/places` also exports `normalizeOsrmSteps`, so a route
+- `nepal-eye/sources/places` also exports `normalizeOsrmSteps`, so a route
   proxy outside Core's dev server can serve the same turn-by-turn steps the
   Directions layer asks for with `steps=1`.
 
@@ -1485,7 +1483,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
   bare time. `worldClock.coverage()` keeps `marks` as the sorted times and
   adds `markDetails`, the merged marks themselves, merged on their whole
   label; a label longer than `WORLD_CLOCK_MARK_LABEL_LENGTH` (60 characters,
-  exported from `gods-eye-view/time`) is then cut, ending in `…`, never
+  exported from `nepal-eye/time`) is then cut, ending in `…`, never
   splitting an emoji. A zoom or a pan clears the hovered label, and a label
   is never wider than the track (samehkhamis, #1745).
 - The timeline marks only events: launches, and earthquakes of magnitude 6
@@ -1496,9 +1494,9 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
   frame until it loads. With no mark ahead, the arrow keys step along the
   track. The map still draws every earthquake, and an earthquake layer never
   widens the timeline beyond its strong quakes' own times. The Earthquakes
-  layer registers with the world clock (`gods-eye-view/time`) once it is
+  layer registers with the world clock (`nepal-eye/time`) once it is
   initialised, and has time to show only while on;
-  `gods-eye-view/layers/earthquakes` adds `EARTHQUAKE_MARK_MAGNITUDE`,
+  `nepal-eye/layers/earthquakes` adds `EARTHQUAKE_MARK_MAGNITUDE`,
   `earthquakeMagnitudeTitle`, `earthquakeMarkLabel` and `earthquakeCoverage`.
   A weather row's `step` param goes to the previous or next weather frame
   (samehkhamis, #1745).
@@ -1520,10 +1518,10 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
   A weather layer made without a weather clock leaves the world clock alone
   until it is first enabled, does nothing once destroyed, and destroying it
   leaves the world clock's time where it is. **Breaking:** the catalog's
-  `weatherClock` (`gods-eye-view/application/layers`) no longer has
+  `weatherClock` (`nepal-eye/application/layers`) no longer has
   `setTarget`, `step`, `latest`, `play`, `pause` or `togglePlay`, its state
   no longer has `playing`, and it no longer attaches itself to the world
-  clock as a driver; move time with the world clock (`gods-eye-view/time`,
+  clock as a driver; move time with the world clock (`nepal-eye/time`,
   also `weatherClock.world`) instead (samehkhamis, #1745).
 
 - A weather source can name its provider for each product with
@@ -1674,7 +1672,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
 
 - `/api/firms` reuses one serialised response for requests that would get the
   same payload instead of rebuilding the whole fire set each time, and gzips it
-  for clients that accept gzip. `gods-eye-view/sources/firms-csv` now exports
+  for clients that accept gzip. `nepal-eye/sources/firms-csv` now exports
   `trailing24hWindow`, the trailing-24-hour filter with the span over which its
   result holds (mazy1998, #1711).
 
@@ -1826,7 +1824,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
 - Flights, Military Flights and AIS Vessels follow the world clock when their
   source declares a timeline, that is, can answer a snapshot at a given time
   (`source.timeline`, read by `readSnapshotTimeline` from
-  `gods-eye-view/sources/live`). Away from live they show the snapshot at the
+  `nepal-eye/sources/live`). Away from live they show the snapshot at the
   clock's time and move on with it as it plays; back at live they poll as
   before. A source's `timeline.subscribe` may also tell of a better answer
   for a time it has answered; paused, the layer loads the time shown again.
@@ -2953,7 +2951,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
   and share links carry the same request (`street_level`, `sl=`). A plain
   `sl=google` link never loads a billed panorama by itself: it arms Street
   View and leaves the load to OPEN GOOGLE STREET VIEW; embedded views open it,
-  and so does the God's Eye View panel for a result issued in the last five
+  and so does the Nepal Eye panel for a result issued in the last five
   minutes; a link whose source has no working key says so. A request stops
   when the user navigates, or enters cockpit, clean view, recording or scene
   playback, before its photo loads (collapsing the panel does not stop it: the
@@ -3045,8 +3043,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
 - Add source-backed voice outlines without public Overpass calls: bundled Census and
   Who's On First boundaries cover places and neighborhoods, OpenFreeMap tiles
   cover streets, buildings, and grounds, and guarded Nominatim lookup handles
-  remaining named areas with bounded caching and usage limits (bilawalsidhu,
-  #842).
+  remaining named areas with bounded caching and usage limits (#842).
 - Preserve standalone server-token maps, project tile outlines only on demand,
   select building components with their holes independently, preserve non-Latin
   street-name marks, and enforce public Nominatim spacing at fetch invocation.
@@ -3260,44 +3257,44 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
 - An application's own tool can take the pointer as Draw does, and its click
   handlers can yield while a tool holds it, as the layers' do (`pointer` from
   `createApplicationTools`) (samehkhamis, #1641).
-- `gods-eye-view/annotations` no longer reaches Cesium: the world annotation
+- `nepal-eye/annotations` no longer reaches Cesium: the world annotation
   renderer draws its areas, building columns, routes, arrows, rings and
   markers through the renderer's draw port (the Cesium renderer now drapes
   arrows, draws clamped rings by camera height and pulses shape alpha), and
   samples a building's ground through the height service. A click on a
   world mark now hits its draw set (`meta: { annotation: id }`) rather than
   an entity. A viewer with no renderer bound needs
-  `gods-eye-view/render/cesium/unbound` loaded once first (samehkhamis).
-- `gods-eye-view/application/layers` and `gods-eye-view/standalone/catalog`
+  `nepal-eye/render/cesium/unbound` loaded once first (samehkhamis).
+- `nepal-eye/application/layers` and `nepal-eye/standalone/catalog`
   no longer reach Cesium: the weather shells and the wind layer's colour
   shell and flow draw through the renderer's `draw.field` (`rasterShell` and
   `windStreamlines`, which the Cesium renderer now draws), and the wind
   relief is the globe port's `hillshade` surface shading. The flow animates
   as before, and still falls back to the canvas where the renderer refuses
   it. A viewer with no renderer bound needs
-  `gods-eye-view/render/cesium/unbound` loaded once first (samehkhamis).
-- `gods-eye-view/input` no longer reaches Cesium: the dispatcher takes its
+  `nepal-eye/render/cesium/unbound` loaded once first (samehkhamis).
+- `nepal-eye/input` no longer reaches Cesium: the dispatcher takes its
   pointer events from the renderer's input port and its picks from the query
   port. A click's `hit`, `topHit`, `drawHit` and `drill()` hits, and
   `pickAt`'s result, are the renderer contract's `Hit`; positions are plain
   `{ x, y }`; `HANDLER_EVENT_TYPES` is gone. Cesium's own picks stay on
   `event.native` (and `event.pick` and `event.pickWindow`). A viewer with no
-  renderer bound needs `gods-eye-view/render/cesium/unbound`
+  renderer bound needs `nepal-eye/render/cesium/unbound`
   loaded once first (samehkhamis).
-- `gods-eye-view/application/operations` no longer reaches Cesium: ground
+- `nepal-eye/application/operations` no longer reaches Cesium: ground
   snapping and mesh floor sampling ask the renderer's globe, camera and query
   ports, and see through the caller's draw sets by id (the raw
   `excludeObjects` option and exclusion callbacks are gone). A viewer with no
-  renderer bound needs `gods-eye-view/render/cesium/unbound`
+  renderer bound needs `nepal-eye/render/cesium/unbound`
   loaded once first, or location framing throws and snaps answer nothing
   (samehkhamis).
-- `gods-eye-view/layers/traffic` (and `gods-eye-view/application/sources`,
+- `nepal-eye/layers/traffic` (and `nepal-eye/application/sources`,
   which reaches it) no longer reaches Cesium: the layer keys cached road
   heights by the globe port's `surfaceVersion()` and waits on
   `isSettled('surface')`. Heat-lines are always asked for draped; a renderer
   that cannot drape draws them over the surface instead of the layer
   dropping them. A viewer with no renderer bound needs
-  `gods-eye-view/render/cesium/unbound` loaded once first (samehkhamis).
+  `nepal-eye/render/cesium/unbound` loaded once first (samehkhamis).
 - Where the Cesium renderer cannot drape (a WebGL context without depth
   textures), every draped line now draws over the surface, as the renderer
   contract asks: along the surface's curve between its positions, in its
@@ -3329,7 +3326,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
 
 - Hosts can read share links on their server: the share-link codec and the
   `/share/<code>` address helpers are now package exports,
-  `@gods-eye-view/core/share/view-codec` and `@gods-eye-view/core/share/link-path`
+  `@nepal-eye/core/share/view-codec` and `@nepal-eye/core/share/link-path`
   (samehkhamis, #1419).
 
 - Share links are now short: the share button makes `/share/<code>` links
@@ -3352,7 +3349,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
   100% feather; explicit settings and historical links retain their values. Give
   Tactical, Operator and Minimal text black backplates only when Scope is OFF,
   including vertical metadata, without changing the original HUD text color, glow or
-  opacity. Scope ON retains its original HUD presentation (bilawalsidhu, #1410).
+  opacity. Scope ON retains its original HUD presentation (#1410).
   Keep title and tagline positions stable when toggling Scope, include the eye
   in the title backing, and brighten the two secondary labels only with Scope OFF.
 
@@ -3716,7 +3713,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
 - Add continuous globe rotation with direction and speed controls and a globe-fit
   check before starting (manjunath22466, #1225).
 
-- Open God's Eye View from Pinokio in the system browser using the supported
+- Open Nepal Eye from Pinokio in the system browser using the supported
   `popout` menu option. The application's framing policy is unchanged
   (NukeThemAII, #1222).
 
@@ -4030,7 +4027,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
   #452).
 
 - Ship a web app manifest and raster home-screen icons, so adding the app to a
-  phone home screen or installing it on desktop uses the God's Eye View mark
+  phone home screen or installing it on desktop uses the Nepal Eye mark
   instead of a blank tile. The icons are generated from `public/logo.svg` by
   `node scripts/generate-icons.mjs` and committed, so a plain `vite build` needs
   no image toolchain. The existing SVG favicon still serves the browser tab.
@@ -4439,8 +4436,8 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
   Lillestrøm (JCDecaux), about 760 stations in all. Every feed is keyless
   GBFS. `gbfs.urbansharing.com`, `api.entur.io` and `api.cyclocity.fr` join
   the proxy allowlist; the last two are kept to their GBFS paths. The proxy
-  now sends `Client-Identifier: gods-eye-view` on every request and
-  `ET-Client-Name: gods-eye-view-bikeshare` to Entur, as the operators ask,
+  now sends `Client-Identifier: nepal-eye` on every request and
+  `ET-Client-Name: nepal-eye-bikeshare` to Entur, as the operators ask,
   and accepts Entur's extensionless feed paths. Attributed under NLOD and
   Licence Ouverte. `get_bike_share` covers the six systems too.
 
@@ -4524,7 +4521,7 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
   caveat for the screen. The model is asked to answer in one short phrase.
 - The weather and Recent Imagery panels can be opened by voice.
 
-## [0.2.1] — 2026-10-02 — God's Eye View through Your Agent (with security fixes and other features)
+## [0.2.1] — 2026-10-02 — Nepal Eye through Your Agent (with security fixes and other features)
 
 - Ship each bundled data pack once. The region, marine, admin-boundary,
   county, military-name and neighborhood packs were emitted twice by the
@@ -4598,11 +4595,11 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
 - Move the aligned Cyber side-panel rails upward on desktop so the left stack
   clears the lower coordinate card; keep Cockpit's independent visor layout.
 
-## [0.2.0] — 2026-10-02 — God's Eye View through Your Agent
+## [0.2.0] — 2026-10-02 — Nepal Eye through Your Agent
 
-- Show God's Eye View inside AI conversations. Answers that can be shown
+- Show Nepal Eye inside AI conversations. Answers that can be shown
   include a view (camera, layers, style, map, marks, something to follow),
-  and `show_in_gods_eye_view` displays it as the live globe in clients that
+  and `show_in_nepal_eye` displays it as the live globe in clients that
   support MCP Apps, such as Claude Desktop and the Codex and ChatGPT desktop
   apps, and as a link everywhere else. The panel loads the app's panel build
   (`npm run build:panel`) and its data through the MCP server, so a local
@@ -4617,8 +4614,8 @@ Smooth true-size 2D-to-3D zoom handoffs across Flights, Military Flights, Local 
   terrain, installation and map-feature queries, plus a situation brief, over
   stdio to clients such as Claude Code, reading
   from a running app. Tools are defined
-  once in `gods-eye-view/tools`, reuse the layers' source factories, and are
-  exposed through the protocol adapter in `gods-eye-view/tools/mcp`. The
+  once in `nepal-eye/tools`, reuse the layers' source factories, and are
+  exposed through the protocol adapter in `nepal-eye/tools/mcp`. The
   catalog also covers weather maps, wind, recent imagery, submarine cables,
   license plate reader cameras, datacenters and dams, the Bhote Koshi flood,
   military awareness and links that open the app over an area with layers on.
@@ -5601,7 +5598,7 @@ of current runtime behavior, see [`docs/CURRENT-STATE.md`](docs/CURRENT-STATE.md
 - Separate explicit browser build settings from standalone environment loading
   and local provider middleware. Preserve provider behavior and root named exports.
 - Rename standalone browser startup to `src/standalone/` and add a Node-only
-  `gods-eye-view/build/vite` export with checked package ownership.
+  `nepal-eye/build/vite` export with checked package ownership.
 
 #### Development
 

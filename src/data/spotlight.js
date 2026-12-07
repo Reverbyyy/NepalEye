@@ -697,7 +697,7 @@ export const SPOTLIGHT_MODES = Object.freeze([
 ]);
 
 /**
- * Canonical spotlight match highlight color matching GEV's global `--ui-good`
+ * Canonical spotlight match highlight color matching Nepal Eye's global `--ui-good`
  * palette token (`#3bff7a`). Visually unmistakable from normal semantic colors
  * and clearly distinct from clicked/tracked cyan (`#39d0ff`).
  */

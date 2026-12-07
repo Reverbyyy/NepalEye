@@ -8,7 +8,7 @@ permissions: {}
 
 jobs:
   announce:
-    if: github.repository == 'bilawalsidhu/gods-eye-view' && github.event.pull_request.merged == true
+    if: github.repository == 'Reverbyyy/NepalEye' && github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
