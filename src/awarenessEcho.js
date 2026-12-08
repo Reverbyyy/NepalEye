@@ -84,6 +84,12 @@ export function awarenessEchoStrength(nowMs, distanceM, radiusM, pulse, echo) {
   // The phase at which a pulse front sits at this distance.
   const touchPhase =
     (distanceM / radiusM - pulse.startFraction) / (1 - pulse.startFraction);
+  // A front still fading in over `fadeInFraction` of its travel echoes no
+  // brighter than it shows; fold that cap into the returned strength below.
+  const fadeInCap =
+    pulse.fadeInFraction > 0
+      ? Math.min(1, touchPhase / pulse.fadeInFraction)
+      : 1;
   let strength = 0;
   for (let index = 0; index < pulse.count; index++) {
     const cycle = nowMs / pulse.periodMs + index / pulse.count;
@@ -95,10 +101,7 @@ export function awarenessEchoStrength(nowMs, distanceM, radiusM, pulse, echo) {
     if (elapsedMs < echo.fadeMs)
       strength = Math.max(strength, (1 - elapsedMs / echo.fadeMs) ** 2);
   }
-  // A front still fading in over `fadeInFraction` of its travel echoes no
-  // brighter than it shows.
-  const fadeIn = pulse.fadeInFraction ?? 0;
-  return fadeIn > 0 ? strength * Math.min(1, touchPhase / fadeIn) : strength;
+  return strength * fadeInCap;
 }
 
 /**
