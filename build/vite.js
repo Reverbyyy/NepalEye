@@ -245,6 +245,21 @@ export function createBrowserViteConfig({
     },
     build: {
       chunkSizeWarningLimit: 1500,
+      rollupOptions: {
+        output: {
+          // Give Cesium its own vendor chunk. Without this, Rollup merges it
+          // into the entry chunk with app code, so every app-source deploy
+          // busts the cache for ~4MB of immutable Cesium JS. A separate
+          // hashed chunk under /assets/* (immutable in _headers) survives
+          // app deploys. Locale-catalog placement is unaffected — the
+          // locale-chunks gate only constrains i18n catalog modules.
+          manualChunks(id) {
+            if (id.includes('node_modules/cesium/') || id.includes('node_modules/@cesium/')) {
+              return 'cesium';
+            }
+          },
+        },
+      },
       // The places pack's tiles stay files, read only when a lookup touches
       // them; inlined, the small ones would all load with the first lookup.
       assetsInlineLimit: (file) =>

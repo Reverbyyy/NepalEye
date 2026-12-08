@@ -146,6 +146,13 @@ body {
   left: 0;
 }
 
+/* With page zoom re-enabled (no `maximum-scale=1` in the viewport meta),
+   `touch-action: none` on the WebGL canvas keeps two-finger pinch driving
+   the globe camera instead of the browser's page-zoom gesture. */
+#cesiumContainer canvas {
+  touch-action: none;
+}
+
 /* Unified world-overlay host: detection uses one host-owned blend surface
    beneath the shared text/card canvas; both share one frame path. The root
    holds ONLY the card canvas — it is a stacking context (z-index below), and
