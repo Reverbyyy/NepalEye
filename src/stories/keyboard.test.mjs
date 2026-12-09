@@ -70,7 +70,11 @@ test("a playing Nepal Eye scene's own on-globe controls keep their keys", () => 
   slider.dispatchEvent(
     new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
   );
-  assert.deepEqual(heard, ['window ArrowRight'], 'no scene: Nepal Eye stays quiet');
+  assert.deepEqual(
+    heard,
+    ['window ArrowRight'],
+    'no scene: Nepal Eye stays quiet',
+  );
   remove();
   cleanup();
 });

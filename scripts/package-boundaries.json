@@ -620,7 +620,7 @@
       "src/sources/rateLimit.js",
       "src/sources/retryAfter.js"
     ],
-    "external": ["ws"]
+    "external": ["ws", "@netlify/server"]
   },
   "adsb-lol-source": {
     "exports": ["./sources/adsb-lol"],
@@ -658,7 +658,7 @@
       "src/sources/httpBody.js",
       "src/sources/rateLimit.js"
     ],
-    "external": []
+    "external": ["@netlify/server"]
   },
   "place-payloads": {
     "exports": ["./sources/places"],
@@ -698,7 +698,7 @@
       "src/sources/orbitalElements.js",
       "src/sources/tle.js"
     ],
-    "external": ["satellite.js"]
+    "external": ["satellite.js", "@netlify/server"]
   },
   "space-requests": {
     "exports": ["./sources/space"],
@@ -716,7 +716,7 @@
       "src/localRequestGate.mjs",
       "src/sources/rateLimit.js"
     ],
-    "external": []
+    "external": ["@netlify/server"]
   },
   "terrain-source": {
     "exports": ["./sources/terrain"],
@@ -736,7 +736,7 @@
       "src/localRequestGate.mjs",
       "src/sources/httpBody.js"
     ],
-    "external": []
+    "external": ["@netlify/server"]
   },
   "traffic-source": {
     "exports": ["./sources/traffic"],
@@ -815,7 +815,7 @@
       "src/sources/httpBody.js",
       "src/sources/rateLimit.js"
     ],
-    "external": []
+    "external": ["@netlify/server"]
   },
   "mapillary-provider": {
     "runtime": "node",
@@ -836,7 +836,7 @@
       "src/sources/rateLimit.js",
       "src/sources/retryAfter.js"
     ],
-    "external": ["@mapbox/vector-tile", "pbf"]
+    "external": ["@mapbox/vector-tile", "pbf", "@netlify/server"]
   },
   "radio-provider": {
     "runtime": "node",
@@ -887,7 +887,7 @@
       "src/sources/overpass.js",
       "src/sources/rateLimit.js"
     ],
-    "external": []
+    "external": ["@netlify/server"]
   },
   "military-installations-provider": {
     "runtime": "node",
@@ -909,7 +909,7 @@
       "src/sources/httpBody.js",
       "src/sources/rateLimit.js"
     ],
-    "external": []
+    "external": ["@netlify/server"]
   },
   "regional-provider": {
     "runtime": "node",
@@ -951,7 +951,7 @@
       "src/sources/httpBody.js",
       "src/sources/rateLimit.js"
     ],
-    "external": []
+    "external": ["@netlify/server"]
   },
   "news-provider": {
     "runtime": "node",
@@ -979,7 +979,7 @@
       "src/sources/httpBody.js",
       "src/sources/httpUrl.js"
     ],
-    "external": []
+    "external": ["@netlify/server"]
   },
   "openai-provider": {
     "runtime": "node",
@@ -1027,7 +1027,7 @@
       "src/voice/layerManifest.js",
       "src/voice/voiceCost.js"
     ],
-    "external": []
+    "external": ["@netlify/server"]
   },
   "standalone-key-setup": {
     "runtime": "node",

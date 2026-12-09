@@ -142,10 +142,10 @@ function appBase(services) {
 
 export const showInNepalEye = defineTool({
   name: 'show_in_nepal_eye',
-  title: "Show in Nepal Eye",
+  title: 'Show in Nepal Eye',
   description:
-    "Shows a view in Nepal Eye: in clients that display apps, the live " +
-    "Nepal Eye globe in the conversation; everywhere, a link that opens " +
+    'Shows a view in Nepal Eye: in clients that display apps, the live ' +
+    'Nepal Eye globe in the conversation; everywhere, a link that opens ' +
     'it. Pass the view another answer returned, or describe one: an area ' +
     'framed from above or a camera position, with chosen data layers, visual ' +
     'style and map, optionally following an aircraft (or riding in its ' +

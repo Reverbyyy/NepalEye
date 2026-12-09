@@ -334,7 +334,7 @@ export function cameraSamplesToUsda(samples) {
     '#usda 1.0',
     '(',
     '    defaultPrim = "GEV"',
-    `    doc = ${usdString("Nepal Eye Director cameras: ENU meters around a WGS84 ellipsoid origin; time codes are frame numbers.")}`,
+    `    doc = ${usdString('Nepal Eye Director cameras: ENU meters around a WGS84 ellipsoid origin; time codes are frame numbers.')}`,
     `    endTimeCode = ${timeline.frameEnd}`,
     `    framesPerSecond = ${rate}`,
     '    metersPerUnit = 1',

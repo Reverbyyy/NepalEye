@@ -491,7 +491,7 @@ async function main() {
       if (!trackedM || Math.abs(trackedM.scale - trackedWant) > 1e-9) {
         modelScaleBad.push(`tracked: ${trackedM ? trackedM.scale : 'missing'} != ${trackedWant}`);
       }
-      record('B3a flights: model scales match each type's life-size fleet model',
+      record("B3a flights: model scales match each type's life-size fleet model",
         modelScaleBad.length === 0,
         modelScaleBad.length ? modelScaleBad.join(' ') : 'all exact');
       console.log(`  world bounding radii (m): ${flModels.filter((m) => m.scale !== undefined).map((m) => `${m.id ?? 'tracked'}=${m.radius?.toFixed(1)}`).join(' ')}`);
@@ -537,7 +537,7 @@ async function main() {
       if (!trackedM || Math.abs(trackedM.scale - trackedWant) > 1e-9) {
         modelScaleBad.push(`tracked: ${trackedM ? trackedM.scale : 'missing'} != ${trackedWant}`);
       }
-      record('B3b military: model scales match each type's life-size fleet model',
+      record("B3b military: model scales match each type's life-size fleet model",
         modelScaleBad.length === 0,
         modelScaleBad.length ? modelScaleBad.join(' ') : 'all exact');
       console.log(`  world bounding radii (m): ${milModels.filter((m) => m.scale !== undefined).map((m) => `${m.id ?? 'tracked'}=${m.radius?.toFixed(1)}`).join(' ')}`);

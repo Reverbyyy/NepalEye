@@ -5,10 +5,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   ALLOCATION_TEST_FILES,
+  MAX_TEST_ARG_CHARS,
   UNIT_TEST_ROOTS,
   allocationTestArgs,
   assertCalibratedAllocationRuntime,
   buildUnitTestPlan,
+  chunkTestFiles,
   discoverUnitTestFiles,
   isCalibratedAllocationRuntime,
 } from '../../scripts/run-unit-tests.mjs';
@@ -61,6 +63,45 @@ test('unit runner serializes only GC-bracketed allocation microbenchmarks', () =
     () => allocationTestArgs('src/data/radio.test.mjs'),
     /Not an allocation microbenchmark/,
   );
+});
+
+test('the platform argument budget protects Windows command lines', () => {
+  // Windows truncates or rejects a command line near 32 KiB; POSIX allows the
+  // whole file list at once, so the budget only splits there when asked.
+  const expected = process.platform === 'win32' ? 24_000 : 1_000_000;
+  assert.equal(MAX_TEST_ARG_CHARS, expected);
+});
+
+test('chunking preserves file order and covers every file once', () => {
+  const files = Array.from({ length: 100 }, (_, index) => `src/data/file${index}.test.mjs`);
+  const chunks = chunkTestFiles(files, 200);
+  assert.ok(chunks.length > 1, 'the budget should force more than one chunk');
+  assert.deepEqual(chunks.flat(), files);
+  assert.equal(new Set(chunks.flat()).size, files.length);
+});
+
+test('chunking keeps each argument list within its budget', () => {
+  const files = Array.from({ length: 50 }, (_, index) => `src/${'x'.repeat(index)}.test.mjs`);
+  const budget = 400;
+  for (const chunk of chunkTestFiles(files, budget)) {
+    const length = chunk.reduce((total, file) => total + file.length + 1, 0);
+    assert.ok(length <= budget, `${length} exceeds ${budget}: ${chunk.join(' ')}`);
+  }
+});
+
+test('chunking returns one chunk when the budget is not reached', () => {
+  const files = ['src/a.test.mjs', 'src/b.test.mjs'];
+  assert.deepEqual(chunkTestFiles(files, 1_000), [files]);
+  assert.deepEqual(chunkTestFiles([], 1_000), []);
+});
+
+test('chunking rejects budgets that cannot hold a path', () => {
+  for (const budget of [0, -1, 1.5, Number.NaN]) {
+    assert.throws(
+      () => chunkTestFiles(['src/a.test.mjs'], budget),
+      /positive integer/,
+    );
+  }
 });
 
 test('the runner discovers every test file in the repository', () => {

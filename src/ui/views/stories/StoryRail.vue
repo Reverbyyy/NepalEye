@@ -32,8 +32,7 @@ async function share() {
       :aria-label="t('Open this moment in Nepal Eye')"
       @click="store.controller.openInGev()"
     >
-      <span class="ic"
-        ><img class="eye" src="/nepal-eye.svg" alt="" /></span
+      <span class="ic"><img class="eye" src="/nepal-eye.svg" alt="" /></span
       >{{ t('Open') }}
     </UiButton>
     <UiButton

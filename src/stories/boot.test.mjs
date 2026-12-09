@@ -158,7 +158,11 @@ test('the shell loads the controller on first open, then steps aside', async () 
     [...loaded].some((u) =>
       /stories\/(controller|catalog|protoEngine)\.js$/.test(u),
     );
-  assert.equal(engineLoaded(), false, 'Nepal Eye starts without the Stories chunk');
+  assert.equal(
+    engineLoaded(),
+    false,
+    'Nepal Eye starts without the Stories chunk',
+  );
   let current = true;
   const staleOpen = shell.open({ isCurrent: () => current });
   current = false;

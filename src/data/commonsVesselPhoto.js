@@ -50,8 +50,7 @@ export const MMSI = /^\d{9}$/;
 
 /** How Wikimedia's APIs ask a browser client to name itself. */
 export const WIKIMEDIA_HEADERS = Object.freeze({
-  'Api-User-Agent':
-    'NepalEye (https://github.com/Reverbyyy/NepalEye)',
+  'Api-User-Agent': 'NepalEye (https://github.com/Reverbyyy/NepalEye)',
 });
 
 /** `key=value` pairs joined with `&`, each value percent-encoded. */

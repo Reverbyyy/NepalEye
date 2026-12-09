@@ -44,8 +44,7 @@ export function normalizeEarthquakeSnapshot(geojson) {
     ids.add(stableId);
     rows.push({
       stableId,
-      usgsId:
-        properties.source === 'BIPAD' ? null : (feature.id ?? null),
+      usgsId: properties.source === 'BIPAD' ? null : (feature.id ?? null),
       lon,
       lat,
       depthKm: depthKm ?? null,

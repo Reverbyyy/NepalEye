@@ -300,7 +300,9 @@ export class RealtimeTurns {
         // Never replay: the rejected turn is dropped, not retried. Re-arming
         // here is how one collision becomes the same sentence twice.
         this.pendingUserTextResponse = false;
-        console.warn('[Nepal Eye Realtime] Skipped overlapping response.create');
+        console.warn(
+          '[Nepal Eye Realtime] Skipped overlapping response.create',
+        );
         this.debugLog('response.create.skipped_active', {
           eventId: payload.event_id,
           activeResponseMessage: payload.error?.message || null,

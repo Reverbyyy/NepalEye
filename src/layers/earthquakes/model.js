@@ -139,8 +139,7 @@ export function createEarthquakeOverlayEntry({
 /** Where USGS publishes one event's page, its event id appended. */
 const USGS_EVENT_PAGE_URL =
   'https://earthquake.usgs.gov/earthquakes/eventpage/';
-const BIPAD_EVENT_API_URL =
-  'https://bipadportal.gov.np/api/v1/earthquake/';
+const BIPAD_EVENT_API_URL = 'https://bipadportal.gov.np/api/v1/earthquake/';
 
 /**
  * The USGS page for an event id, or null when there is no usable id (a
@@ -155,7 +154,9 @@ export function earthquakeEventLink(usgsId, source = 'USGS') {
       : '';
   if (source === 'BIPAD')
     return /^\d{1,12}$/.test(id) ? `${BIPAD_EVENT_API_URL}${id}/` : null;
-  return /^[A-Za-z0-9_-]{1,64}$/.test(id) ? `${USGS_EVENT_PAGE_URL}${id}` : null;
+  return /^[A-Za-z0-9_-]{1,64}$/.test(id)
+    ? `${USGS_EVENT_PAGE_URL}${id}`
+    : null;
 }
 
 const utcMinute = (time) =>
@@ -229,10 +230,7 @@ export function describeEarthquake(
   details.push(source);
   // The source closes the spoken details, so they are never empty.
   spoken.push(source);
-  const link = earthquakeEventLink(
-    event?.sourceId ?? event?.usgsId,
-    provider,
-  );
+  const link = earthquakeEventLink(event?.sourceId ?? event?.usgsId, provider);
   const opens = Boolean(link) && canOpen;
   if (opens) details.push(t('Click the card to open the source ↗'));
   const title = `${earthquakeMagnitudeTitle(event?.mag)} · ${earthquakeSeverityName(

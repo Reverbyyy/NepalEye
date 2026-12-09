@@ -469,7 +469,7 @@ export class RealtimeViewport {
         });
       return await this.sendRetainedImage(
         () => this.capture(),
-        "Current Nepal Eye viewport screenshot. Read any clearly visible street, building, and place labels in the image and combine them with the structured nearbyPlaces, streetLabels, and scene context. Do not invent labels that are not legible.",
+        'Current Nepal Eye viewport screenshot. Read any clearly visible street, building, and place labels in the image and combine them with the structured nearbyPlaces, streetLabels, and scene context. Do not invent labels that are not legible.',
         'client.viewport_context',
         { kind: 'viewport', diag },
       );

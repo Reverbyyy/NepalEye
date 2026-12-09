@@ -586,7 +586,7 @@ export function panelRuntime(config) {
     if (started) return;
     started = true;
     // i18n-ignore: host-panel script, no app catalogs
-    say("Loading Nepal Eye…");
+    say('Loading Nepal Eye…');
     startApp(url, view, fresh).catch((error) =>
       // i18n-ignore: host-panel script, no app catalogs
       say(`Nepal Eye could not load here: ${error?.message || error}.`),
@@ -595,9 +595,9 @@ export function panelRuntime(config) {
       if (!ready)
         say(
           // i18n-ignore: see above
-          "Nepal Eye did not load here" +
+          'Nepal Eye did not load here' +
             (blocked ? ` (${blocked})` : '') +
-            ". Use Open in Nepal Eye above.",
+            '. Use Open in Nepal Eye above.',
         );
     }, config.loadTimeoutMs);
   }
@@ -662,7 +662,7 @@ export function panelRuntime(config) {
     appInfo: {
       name: 'nepal-eye',
       // i18n-ignore: product name sent to the MCP host
-      title: "Nepal Eye",
+      title: 'Nepal Eye',
       version: '1.0.0',
     },
     protocolVersion: config.protocolVersion,
@@ -678,7 +678,7 @@ export function panelRuntime(config) {
     (error) =>
       say(
         // i18n-ignore: host-panel script, no app catalogs
-        "This client did not accept the Nepal Eye panel" +
+        'This client did not accept the Nepal Eye panel' +
           (error?.message ? `: ${error.message}` : '.'),
       ),
   );

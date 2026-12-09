@@ -136,8 +136,8 @@ export function createGlobePanelResource({ runtime, panelKey }) {
   return Object.freeze({
     uri: GLOBE_PANEL_URI,
     name: 'globe',
-    title: "Nepal Eye globe",
-    description: "Live Nepal Eye, showing the view a tool returns.",
+    title: 'Nepal Eye globe',
+    description: 'Live Nepal Eye, showing the view a tool returns.',
     mimeType: MCP_APP_MIME_TYPE,
     text: panelHtml(runtime, panelKey),
     _meta: {

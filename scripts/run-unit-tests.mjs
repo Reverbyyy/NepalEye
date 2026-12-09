@@ -80,6 +80,41 @@ export const UNIT_TEST_NODE_FLAGS = Object.freeze([
   '--import=./src/testSupport/loadCatalogs.mjs',
 ]);
 
+/**
+ * Longest `--test` argument list this platform accepts in one process.
+ * Windows caps a command line near 32 KiB including the executable, Node
+ * flags and environment, so the file list keeps a wide margin; POSIX lets the
+ * whole suite travel in one invocation.
+ */
+export const MAX_TEST_ARG_CHARS = process.platform === 'win32' ? 24_000 : 1_000_000;
+
+/**
+ * Split test files into argument lists whose combined path length stays under
+ * `budget`, preserving order. A file larger than the budget travels alone so
+ * the runner reports that file's own failure instead of stalling.
+ */
+export function chunkTestFiles(files, budget = MAX_TEST_ARG_CHARS) {
+  if (!Number.isInteger(budget) || budget <= 0) {
+    throw new Error(`Test argument budget must be a positive integer; received ${budget}`);
+  }
+  const chunks = [];
+  let chunk = [];
+  let length = 0;
+  for (const file of files) {
+    // One byte of separator is reserved after every path.
+    const cost = file.length + 1;
+    if (chunk.length && length + cost > budget) {
+      chunks.push(chunk);
+      chunk = [];
+      length = 0;
+    }
+    chunk.push(file);
+    length += cost;
+  }
+  if (chunk.length) chunks.push(chunk);
+  return chunks;
+}
+
 function runTests(args) {
   const result = spawnSync(process.execPath, [...UNIT_TEST_NODE_FLAGS, ...args], {
     cwd: process.cwd(),
@@ -92,8 +127,10 @@ function runTests(args) {
 
 export function runUnitTests() {
   const plan = buildUnitTestPlan(discoverUnitTestFiles());
-  const parallelStatus = runTests(['--test', ...plan.parallel]);
-  if (parallelStatus !== 0) return parallelStatus;
+  for (const chunk of chunkTestFiles(plan.parallel)) {
+    const status = runTests(['--test', ...chunk]);
+    if (status !== 0) return status;
+  }
 
   // The GC-bracketed budgets are calibrated on every supported Node major.
   // Unsupported runtimes may still run ordinary tests, so uncalibrated runtimes skip the

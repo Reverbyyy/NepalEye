@@ -288,16 +288,17 @@ export function presentLayerCount(stats = {}) {
 export function presentLayerToggle(layer) {
   const unavailable = layer.stats?.sourceUnavailable === true;
   const comingSoon =
-    unavailable && /data source not configured|not connected/i.test(
+    unavailable &&
+    /data source not configured|not connected/i.test(
       String(layer.stats?.error || ''),
     );
   const feedState = comingSoon
     ? 'coming-soon'
     : unavailable
       ? 'unavailable'
-    : layer.enabled
-      ? layerFeedState(layer.stats)
-      : 'off';
+      : layer.enabled
+        ? layerFeedState(layer.stats)
+        : 'off';
   const transitioning =
     layer.lifecycleState === 'enabling' || layer.lifecycleState === 'disabling';
   const uncertain = Boolean(layer.lifecycleUncertain);
@@ -349,8 +350,8 @@ export function presentLayerToggle(layer) {
       showsFeedState && comingSoon
         ? t('COMING SOON')
         : showsFeedState && feedState === 'unavailable'
-        ? t('UNAVAILABLE', { context: 'status chip' })
-        : stateText,
+          ? t('UNAVAILABLE', { context: 'status chip' })
+          : stateText,
     title: keyGuidance,
     ariaLabel: keyGuidance ? `${ariaLabel}. ${keyGuidance}` : ariaLabel,
   };

@@ -8,8 +8,8 @@ one family at a time.
 
 The package exports these modules:
 
-| Export                               | What it is                                                                             |
-| ------------------------------------ | -------------------------------------------------------------------------------------- |
+| Export                           | What it is                                                                             |
+| -------------------------------- | -------------------------------------------------------------------------------------- |
 | `nepal-eye/render/contract`      | The types, one `.d.ts` per port, plus the run-time member list and shape check         |
 | `nepal-eye/render/stub`          | A renderer that draws nothing, for tests                                               |
 | `nepal-eye/render/camera/events` | The camera port's events: `changed` per listener, `moveStart`/`moveEnd`, command hooks |

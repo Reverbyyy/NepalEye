@@ -6,7 +6,7 @@ import {
 export const ACTION_DESCRIPTIONS = {
   fly_to_location: {
     description:
-      "Fly the Nepal Eye camera to a geocoded country/region/city/landmark, or explicit WGS84 coordinate. Countries/cities frame the whole place; landmarks/buildings use close framing.",
+      'Fly the Nepal Eye camera to a geocoded country/region/city/landmark, or explicit WGS84 coordinate. Countries/cities frame the whole place; landmarks/buildings use close framing.',
     $position: 1,
     parameters: {
       properties: {
@@ -103,7 +103,7 @@ export const ACTION_DESCRIPTIONS = {
   },
   set_layer_visibility: {
     description:
-      "Enable or disable one Nepal Eye data layer. Every shipped layer is in the enum; never tell the user a listed layer does not exist.",
+      'Enable or disable one Nepal Eye data layer. Every shipped layer is in the enum; never tell the user a listed layer does not exist.',
     $position: 1,
     parameters: {
       properties: {
@@ -176,7 +176,7 @@ export const ACTION_DESCRIPTIONS = {
     },
   },
   set_visual_style: {
-    description: "Set the active Nepal Eye visual filter/style.",
+    description: 'Set the active Nepal Eye visual filter/style.',
     $position: 1,
   },
   get_entity_context: {

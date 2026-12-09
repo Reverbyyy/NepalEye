@@ -21,7 +21,7 @@ const application = startPageLocale(document).then(() =>
 application
   .then((app) => app.start())
   .catch((error) => {
-    console.error("Nepal Eye initialization failed:", error);
+    console.error('Nepal Eye initialization failed:', error);
     const loaderStatus = document.querySelector(
       '#loading-screen .loader-status',
     );

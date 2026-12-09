@@ -447,10 +447,7 @@ test('BIPAD earthquake cards name and link the BIPAD record', () => {
   });
   const card = describeEarthquake(event);
   assert.ok(card.details.includes('Source: BIPAD'));
-  assert.equal(
-    card.link,
-    'https://bipadportal.gov.np/api/v1/earthquake/17/',
-  );
+  assert.equal(card.link, 'https://bipadportal.gov.np/api/v1/earthquake/17/');
 });
 
 test('clicking a magnitude label selects the quake and flies to it', async () => {

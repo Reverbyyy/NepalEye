@@ -2,10 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { promises as fsp } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import {
-  filterTrailing24h,
-  parseFirmsCsv,
-} from 'nepal-eye/sources/firms-csv';
+import { filterTrailing24h, parseFirmsCsv } from 'nepal-eye/sources/firms-csv';
 import { terrainHeightsProxy } from 'nepal-eye/server/providers/terrain';
 import { tomtomProxy } from 'nepal-eye/server/providers/traffic';
 import { firmsProxy } from 'nepal-eye/server/providers/firms';

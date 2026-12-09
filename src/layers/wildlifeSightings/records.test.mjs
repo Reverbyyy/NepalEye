@@ -113,8 +113,7 @@ test('observation links accept only canonical source pages and fall back to the 
 
 test('wildlife package entries construct without acquiring data or a DOM', async () => {
   const api = await import('nepal-eye/layers/wildlife-sightings');
-  const sources =
-    await import('nepal-eye/layers/wildlife-sightings/source');
+  const sources = await import('nepal-eye/layers/wildlife-sightings/source');
   const layer = api.createWildlifeSightingsLayer({
     source: sources.createWildlifeSightingsSource({
       fetchImpl() {

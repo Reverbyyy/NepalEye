@@ -85,8 +85,10 @@ export function createNepalEarthquakeSource({ usgs, bipad } = {}) {
           [usgsResult.reason, bipadResult.reason],
           'USGS and BIPAD earthquake feeds unavailable',
         );
-      const globalRows = usgsResult.status === 'fulfilled' ? usgsResult.value : [];
-      const nepalRows = bipadResult.status === 'fulfilled' ? bipadResult.value : [];
+      const globalRows =
+        usgsResult.status === 'fulfilled' ? usgsResult.value : [];
+      const nepalRows =
+        bipadResult.status === 'fulfilled' ? bipadResult.value : [];
       const rows = [...globalRows];
       for (const event of nepalRows) {
         const duplicate = rows.some((other) => sameReportedEvent(other, event));
