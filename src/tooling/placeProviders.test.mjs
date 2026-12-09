@@ -292,6 +292,8 @@ test('OSRM routing preserves aliases, cache, span guards and upstream failure be
   for (const [url, error] of [
     ['?profile=plane&coords=0,0;1,1', 'invalid profile'],
     ['?coords=0,91;1,1', 'invalid coordinate'],
+    ['?coords=,30;0,30.1', 'invalid coordinate'],
+    ['?coords=0,;0.1,0', 'invalid coordinate'],
     ['?coords=0,0;100,0', 'route leg too long'],
     ['?coords=0,0', 'need 2-12 coordinates'],
   ])
@@ -524,6 +526,33 @@ test('identical concurrent route requests make one upstream call', async (t) => 
     _routeInflightCountForTest(),
     0,
     'the in-flight entry is released',
+  );
+});
+
+test('a stepless caller riding a truncated stepful call sees no step fields', async (t) => {
+  _resetRouteUpstreamForTest();
+  t.after(() => _resetRouteUpstreamForTest());
+  const request = install(installRouteMiddleware);
+  let release;
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
+  t.mock.method(globalThis, 'fetch', async () => {
+    await gate;
+    return Response.json(osrmRouteWithSteps(ROUTE_STEPS_MAX + 50));
+  });
+  const query = '?profile=car&coords=-97,30;-97.01,30.01';
+  const stepful = request('/api/route', `${query}&steps=1`);
+  const plain = request('/api/route', query);
+  await Promise.resolve();
+  release();
+  const [withSteps, withoutSteps] = await Promise.all([stepful, plain]);
+  assert.equal(withSteps.body.stepsTruncated, true);
+  assert.equal('steps' in withoutSteps.body, false);
+  assert.equal(
+    'stepsTruncated' in withoutSteps.body,
+    false,
+    'a stepless caller keeps the pre-steps shape',
   );
 });
 

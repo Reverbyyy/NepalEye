@@ -279,6 +279,10 @@ export function installRouteMiddleware(
       for (const pr of pairs) {
         const parts = pr.split(',');
         if (parts.length !== 2) return fail('invalid coordinate');
+        // `Number('')` is 0, so a blank component would silently become a real
+        // coordinate on the equator or prime meridian.
+        if (!parts[0].trim() || !parts[1].trim())
+          return fail('invalid coordinate');
         const lon = Number(parts[0]);
         const lat = Number(parts[1]);
         if (
@@ -318,7 +322,9 @@ export function installRouteMiddleware(
       // A caller that did not ask for maneuvers never sees them, even when the
       // cached entry carries them for someone else.
       const shapePayload = (payload) =>
-        wantSteps ? payload : { ...payload, steps: undefined };
+        wantSteps
+          ? payload
+          : { ...payload, steps: undefined, stepsTruncated: undefined };
       const cached = _routeCache.get(cacheKey);
       if (
         cached &&
