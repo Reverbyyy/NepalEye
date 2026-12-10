@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo_creator_1f1f47f0-6c3d-6f80-9a7e-824ed19e6c85_0_0.jpeg" alt="NEPAL EYE - See Nepal. Understand Nepal. In Real Time." width="100%" />
+<img src="logo.jpeg" alt="NEPAL EYE - See Nepal. Understand Nepal. In Real Time." width="100%" />
 
 <a href="#quick-start">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=900&color=4DABFF&center=true&vCenter=true&width=700&lines=Live+globe+of+Nepal+in+your+browser;Flights+%C2%B7+Satellites+%C2%B7+Earthquakes+%C2%B7+Fires+%C2%B7+Weather;Powered+by+Cesium+%2B+BIPAD+%2B+USGS;Starts+with+zero+API+keys" alt="Typing animation: live globe of Nepal, layers, data sources, no keys needed" />
