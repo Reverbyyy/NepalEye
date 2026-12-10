@@ -199,6 +199,6 @@ MIT. See [`LICENSE`](LICENSE).
 
 <img src="assets/logo.jpeg" width="100%" alt="" />
 
-**Made for Nepal 🇳🇵**
+**Made for Nepal**
 
 </div>
