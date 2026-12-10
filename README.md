@@ -1,6 +1,5 @@
 <div align="center">
 
-<img src="assets/logo.jpeg" alt="NEPAL EYE - See Nepal. Understand Nepal. In Real Time." width="100%" />
 
 <br/><br/>
 
@@ -198,7 +197,7 @@ MIT. See [`LICENSE`](LICENSE).
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1233,50:4dabff,100:ff4d6d&height=110&section=footer" width="100%" alt="" />
+<img src="assets/logo.jpeg" width="100%" alt="" />
 
 **Made for Nepal 🇳🇵**
 
